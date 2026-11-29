@@ -14,13 +14,25 @@ infra-yaml:
         python - <<'"'"'PY'"'"'
       from pathlib import Path
       import yaml
+      class UniqueKeyLoader(yaml.SafeLoader):
+          pass
+      def unique_mapping(loader, node, deep=False):
+          loader.flatten_mapping(node)
+          result = {}
+          for key_node, value_node in node.value:
+              key = loader.construct_object(key_node, deep=deep)
+              if key in result:
+                  raise ValueError(f"Duplicate YAML key {key!r} at line {key_node.start_mark.line + 1}")
+              result[key] = loader.construct_object(value_node, deep=deep)
+          return result
+      UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, unique_mapping)
       files = sorted(p for p in Path(".").rglob("*") if p.is_file() and p.suffix.lower() in (".yml", ".yaml") and not any(part in (".git", "node_modules", ".venv", "venv") for part in p.parts))
       if not files:
           print("No YAML files discovered; validation not applicable.")
       for p in files:
           try:
               with p.open(encoding="utf-8") as fh:
-                  list(yaml.safe_load_all(fh))
+                  list(yaml.load_all(fh, Loader=UniqueKeyLoader))
               print(f"OK {p}")
           except Exception as exc:
               raise SystemExit(f"INVALID YAML {p}: {exc}")
@@ -115,3 +127,23 @@ infra-sync-shell:
                 python -m unittest discover -s tests -p "test_sync_shell.py" -v &&
                 python -m unittest discover -s tests -p "test_speech_production_deploy.py" -v'
 
+
+# Validate both complete Compose models and require diagnostics in default profiles.
+infra-compose-diagnostics:
+  stage: validate
+  tags: [alice-quality-docker]
+  script:
+    - |
+      set -eu
+      for target in develop production; do
+        echo "Validating all Compose profiles: $target"
+        docker compose --profile '*' \
+          --project-directory "$CI_PROJECT_DIR/environments/$target" \
+          --env-file "$CI_PROJECT_DIR/environments/$target/.env.example" \
+          -f "$CI_PROJECT_DIR/environments/$target/docker-compose.yml" config --quiet
+        services=$(COMPOSE_PROFILES= docker compose \
+          --project-directory "$CI_PROJECT_DIR/environments/$target" \
+          --env-file "$CI_PROJECT_DIR/environments/$target/.env.example" \
+          -f "$CI_PROJECT_DIR/environments/$target/docker-compose.yml" config --services)
+        printf '%s\n' "$services" | grep -qx 'diagnostics-service'
+      done
