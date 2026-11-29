@@ -113,8 +113,6 @@ services:
       RABBITMQ_USERNAME: ${RABBITMQ_USERNAME}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
       POSTGRES_HOST: postgres
-    volumes:
-      - ./diagnostics-report:/diagnostics-report:ro
     expose:
       - "8099"
 
