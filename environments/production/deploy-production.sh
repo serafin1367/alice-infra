@@ -29,6 +29,7 @@ declare -A REPOSITORY_URLS=(
   [media]="http://gitlab.mbb.net.pl/alice/microservices/media.git"
   [news]="http://gitlab.mbb.net.pl/alice/microservices/news.git"
   [speech]="https://github.com/serafin1367/alice-speech-service.git"
+  [diagnostics]="http://gitlab.mbb.net.pl/alice/microservices/diagnostics.git"
   [node-manager]="http://gitlab.mbb.net.pl/alice/microservices/node-manager.git"
   [alice-web]="http://gitlab.mbb.net.pl/alice/alice-web.git"
 )
@@ -48,6 +49,7 @@ REPOSITORIES=(
   "$WORKSPACE_DIR/microservices/smarthome"
   "$WORKSPACE_DIR/microservices/media"
   "$WORKSPACE_DIR/microservices/news"
+  "$WORKSPACE_DIR/microservices/diagnostics"
   "$WORKSPACE_DIR/microservices/node-manager"
   "$WORKSPACE_DIR/alice-web"
 )
