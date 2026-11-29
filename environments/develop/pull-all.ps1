@@ -39,6 +39,24 @@ if (-not (Test-Path -LiteralPath $newsPath)) {
     }
 }
 
+# Bootstrap standalone Diagnostics before scanning repositories.
+$diagnosticsPath = Join-Path $Root "microservices/diagnostics"
+if (-not (Test-Path -LiteralPath $diagnosticsPath)) {
+    $parent = Split-Path -Parent $diagnosticsPath
+    if (-not (Test-Path -LiteralPath $parent)) {
+        New-Item -ItemType Directory -Path $parent -Force | Out-Null
+    }
+    & git clone --branch main https://github.com/serafin1367/alice-diagnostics-service.git $diagnosticsPath
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "Nie udalo sie sklonowac alice-diagnostics-service."
+        exit 1
+    }
+}
+if (-not (Test-Path -LiteralPath (Join-Path $diagnosticsPath ".git"))) {
+    Write-Warning "Katalog diagnostics nie jest repozytorium Git."
+    exit 1
+}
+
 $excluded = @(".git", "node_modules", "target", "build", "dist", ".venv", "venv", ".next", ".idea")
 $pending = New-Object System.Collections.Stack
 $pending.Push(@($Root, 0))
