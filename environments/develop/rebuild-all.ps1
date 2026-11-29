@@ -21,6 +21,12 @@ $composeBaseArguments = @(
     "-f", $composeFile
 )
 
+Write-Host "Walidacja konfiguracji Docker Compose..." -ForegroundColor Cyan
+& docker @composeBaseArguments --profile '*' config --quiet
+if ($LASTEXITCODE -ne 0) {
+    throw "Nieprawidlowa konfiguracja Docker Compose (kod $LASTEXITCODE)."
+}
+
 $buildServices = @(
     "alice-web",
     "weather-service",
@@ -34,8 +40,18 @@ $buildServices = @(
     "health-service",
     "budget-service",
     "media-service",
-    "iot-workshop"
+    "iot-workshop",
+    "diagnostics-service"
 )
+
+# Speech is optional; rebuild it only when its profile is enabled.
+$activeServices = @(& docker @composeBaseArguments config --services)
+if ($LASTEXITCODE -ne 0) {
+    throw "Nie udalo sie odczytac aktywnych uslug Compose."
+}
+if ($activeServices -contains "speech-service") {
+    $buildServices += "speech-service"
+}
 
 # Docker Compose may otherwise build independent Maven services concurrently.
 # Keep caching enabled; --no-cache redownloads all Maven dependencies on every run.
@@ -57,7 +73,7 @@ if ($buildExitCode -ne 0) {
 # The PostgreSQL volume may predate Alice News. Init scripts run automatically only
 # for an empty data directory, so provision the News role/database explicitly.
 # This is idempotent and does not drop or reset existing databases.
-Write-Host "Sprawdzam baze Alice News w istniejącym PostgreSQL DEV..." -ForegroundColor Cyan
+Write-Host "Sprawdzam baze Alice News w istniejacym PostgreSQL DEV..." -ForegroundColor Cyan
 & docker @composeBaseArguments up --detach --wait postgres
 if ($LASTEXITCODE -ne 0) {
     throw "Postgres DEV nie jest gotowy (kod $LASTEXITCODE)."
