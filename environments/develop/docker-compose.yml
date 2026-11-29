@@ -105,18 +105,7 @@ services:
       timeout: 5s
       retries: 10
 
-  # TTS is opt-in so existing deployments without the Speech repo/token remain unaffected.
-  # Activate with COMPOSE_PROFILES=speech and a nonempty SPEECH_API_TOKEN in .env.
-  speech-service:
-    profiles: ["speech"]
-    build:
-      context: ../../../microservices/speech
-    container_name: ${SPEECH_CONTAINER_NAME:-alice-dev-speech-service}
-    hostname: speech-service
-    restart: unless-stopped
-    depends_on:
-      diagnostics-service:
-    profiles: ["diagnostics"]
+  diagnostics-service:
     build:
       context: ../../services/diagnostics
     restart: unless-stopped
@@ -129,7 +118,17 @@ services:
     expose:
       - "8099"
 
-  rabbitmq:
+  # TTS is opt-in so existing deployments without the Speech repo/token remain unaffected.
+  # Activate with COMPOSE_PROFILES=speech and a nonempty SPEECH_API_TOKEN in .env.
+  speech-service:
+    profiles: ["speech"]
+    build:
+      context: ../../../microservices/speech
+    container_name: ${SPEECH_CONTAINER_NAME:-alice-dev-speech-service}
+    hostname: speech-service
+    restart: unless-stopped
+    depends_on:
+      rabbitmq:
         condition: service_healthy
     environment:
       PORT: "8098"
