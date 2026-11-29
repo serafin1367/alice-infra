@@ -103,6 +103,19 @@ services:
       timeout: 5s
       retries: 10
 
+  diagnostics-service:
+    build:
+      context: ../../services/diagnostics
+    restart: unless-stopped
+    environment:
+      DIAGNOSTICS_SERVICES: "Alice Web|http://alice-web/health,News|http://news-service:8080/health,Speech|http://speech-service:8098/health,Node Manager|http://node-manager-service:8097/health"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      POSTGRES_HOST: postgres
+    expose:
+      - "8099"
+
   # TTS is opt-in so existing deployments without the Speech repo/token remain unaffected.
   # Activate with COMPOSE_PROFILES=speech and a nonempty SPEECH_API_TOKEN in .env.
   speech-service:
