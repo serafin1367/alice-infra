@@ -4,3 +4,6 @@ Desktop.ini
 
 # Generated synchronization reports
 reports/*.json
+
+# Local redacted diagnostic reports (may contain sensitive operational data)
+/environments/*/diagnostics-report/
