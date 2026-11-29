@@ -12,6 +12,7 @@ import subprocess
 import tempfile
 import urllib.parse
 
+ENV_SENSITIVE = re.compile(r'(?i)pass|secret|token|key|auth|cookie|credential|session|connection[_-]?string|dsn')
 SENSITIVE = re.compile(r'(?i)password|passwd|passphrase|\bpwd\b|secret|token|api[_-]?key|authorization|cookie|credential|private[_-]?key|access[_-]?key|client[_-]?secret|connection[_-]?string|session[_-]?id|ssh[_-]?key')
 AUTH = re.compile(r'(?i)\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+')
 URL = re.compile(r'(?i)([a-z][a-z0-9+.-]*://)[^/\s@]+@')
@@ -34,7 +35,7 @@ def secret_variants(value):
     return variants
 
 def secret_values(env):
-    return {variant for key, value in env.items() if SENSITIVE.search(key) and value is not None
+    return {variant for key, value in env.items() if ENV_SENSITIVE.search(key) and value is not None
             for variant in secret_variants(value)}
 
 def redact(line, secrets):
