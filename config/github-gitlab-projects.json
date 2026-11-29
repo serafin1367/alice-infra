@@ -83,6 +83,10 @@
     {
       "github": "alice-speech-service",
       "gitlab": "alice/microservices/speech"
+    },
+    {
+      "github": "alice-diagnostics-service",
+      "gitlab": "alice/microservices/diagnostics"
     }
   ]
 }
