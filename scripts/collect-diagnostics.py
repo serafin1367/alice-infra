@@ -119,6 +119,7 @@ def collect_container(container, image_labels, cwd, since, until, secrets):
                                  '--tail',str(MAX_LINES),cid],cwd)
     lines = redact_stream(stdout,secrets)+redact_stream(stderr,secrets) if code == 0 else []
     # Keep the latest bounded output; stdout/stderr can be separate.
+    # Timestamped log lines sort chronologically; redacted placeholders carry no payload.
     lines.sort()
     size, selected = 0, []
     for line in reversed(lines[-MAX_LINES:]):
@@ -164,10 +165,12 @@ def main():
     ids = list(dict.fromkeys(x for x in ids.splitlines() if CID.fullmatch(x)))
     containers = inspect_json(['docker','inspect',*ids],cwd) if ids else []
     project = model.get('name')
-    containers = [c for c in containers if (c.get('Config') or {}).get('Labels',{}).get('com.docker.compose.project') == project
+    if not isinstance(project,str) or not project:
+        raise RuntimeError('Compose project identity unavailable')
+    containers = [c for c in containers if ((c.get('Config') or {}).get('Labels') or {}).get('com.docker.compose.project') == project
                   and (c.get('Config') or {}).get('Labels',{}).get('com.docker.compose.service') in services]
     for c in containers:
-        env = dict(item.split('=',1) for item in (c.get('Config') or {}).get('Env',[]) if '=' in item)
+        env = dict(item.split('=',1) for item in ((c.get('Config') or {}).get('Env') or []) if '=' in item)
         secrets.update(secret_values(env))
     secrets = sorted(secrets,key=len,reverse=True)
     image_ids = list(dict.fromkeys(c.get('Image') for c in containers if re.fullmatch(r'sha256:[a-f0-9]{64}',c.get('Image') or '')))
