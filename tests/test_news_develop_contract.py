@@ -184,7 +184,106 @@ class NewsDevContractTest(unittest.TestCase):
         self.assertIn('/actuator/health/readiness', script)
         self.assertIn('/api/news/status', script)
         self.assertIn('status.enabledSources', script)
-        self.assertIn('"--no-deps", "--force-recreate", "--wait", "news-service"', script)
+        self.assertIn("if ($address -notmatch ':(\\d+)
+        self.assertIn('WriteAllText($envFile, $original, $utf8)', script)
+        self.assertNotIn("down -v", script)
+        self.assertNotIn("production", script)
+        self.assertNotIn("NEWS_ADMIN_TOKEN", script)
+        self.assertNotIn("NEWS_DB_PASSWORD", script)
+        # Existing defaults remain disabled until explicit invocation.
+        self.assertEqual("${NEWS_ENRICHMENT_ENABLED:-false}",
+                         self.news["environment"]["NEWS_ENRICHMENT_ENABLED"])
+        self.assertEqual("${NEWS_RSS_ENABLED:-false}",
+                         self.news["environment"]["NEWS_RSS_ENABLED"])
+
+    def test_news_mvp_health_report_is_read_only_and_covers_imports_and_enrichment(self):
+        script = (DEV / "news-mvp-health.ps1").read_text(encoding="utf-8")
+        self.assertTrue(script.isascii())
+        self.assertIn("FROM news_import_run", script)
+        self.assertIn("INTERVAL '24 hours'", script)
+        self.assertIn("FROM news_article", script)
+        self.assertIn("FROM news_source", script)
+        self.assertIn("NEWS_RETENTION_CLEANUP_ENABLED", script)
+        self.assertIn("ON_ERROR_STOP=1", script)
+        self.assertNotIn("NEWS_ADMIN_TOKEN", script)
+        self.assertNotIn("NEWS_DB_PASSWORD", script)
+        self.assertNotIn("INSERT INTO", script)
+        self.assertNotIn("UPDATE news_article", script)
+        self.assertNotIn("DELETE FROM", script)
+
+    def test_reader_refresh_archive_and_retention_are_safe_on_dev(self):
+        env = self.news["environment"]
+        self.assertEqual("${NEWS_RSS_ENABLED:-false}", env["NEWS_RSS_ENABLED"])
+        self.assertEqual("${NEWS_ACTIVE_DAYS:-7}", env["NEWS_ACTIVE_DAYS"])
+        self.assertEqual("${NEWS_RETENTION_DAYS:-90}", env["NEWS_RETENTION_DAYS"])
+        self.assertEqual(
+            "${NEWS_RETENTION_CLEANUP_ENABLED:-false}",
+            env["NEWS_RETENTION_CLEANUP_ENABLED"]
+        )
+        for line in (
+            "NEWS_ACTIVE_DAYS=7",
+            "NEWS_RETENTION_DAYS=90",
+            "NEWS_RETENTION_CLEANUP_ENABLED=false",
+        ):
+            self.assertIn(line, self.env_example)
+        self.assertIn("NEWS_RSS_ENABLED=false", self.env_example)
+
+class NewsProductionContractTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        prod = ROOT / "environments" / "production"
+        cls.services = yaml.safe_load(
+            (prod / "docker-compose.yml").read_text(encoding="utf-8")
+        )["services"]
+        cls.news = cls.services["news-service"]
+        cls.env_example = (prod / ".env.example").read_text(encoding="utf-8")
+
+    def test_news_is_deployed_with_loopback_port(self):
+        self.assertEqual("../../../microservices/news", self.news["build"]["context"])
+        self.assertEqual("news-service", self.news["hostname"])
+        self.assertEqual(["127.0.0.1:${NEWS_PUBLIC_PORT:-19090}:8080"], self.news["ports"])
+
+    def test_news_uses_shared_database_and_broker(self):
+        env = self.news["environment"]
+        postgres = self.services["postgres"]["environment"]
+        for dependency in ("postgres", "rabbitmq"):
+            self.assertEqual("service_healthy", self.news["depends_on"][dependency]["condition"])
+        self.assertEqual("jdbc:postgresql://postgres:5432/${NEWS_DB_NAME:-alice_news}", env["DB_URL"])
+        self.assertEqual(postgres["NEWS_DB_USERNAME"], env["DB_USERNAME"])
+        self.assertEqual(postgres["NEWS_DB_PASSWORD"], env["DB_PASSWORD"])
+        self.assertTrue(env["DB_PASSWORD"].startswith("${NEWS_DB_PASSWORD:?"))
+        self.assertEqual("rabbitmq", env["RABBITMQ_HOST"])
+        self.assertEqual("5672", str(env["RABBITMQ_PORT"]))
+
+    def test_gateway_uses_internal_upstream_and_required_token(self):
+        gateway = self.services["alice-web"]["environment"]
+        self.assertEqual("${ALICE_WEB_NEWS_UPSTREAM:-http://news-service:8080}", gateway["NEWS_UPSTREAM"])
+        token = self.news["environment"]["NEWS_ADMIN_TOKEN"]
+        self.assertTrue(token.startswith("${NEWS_ADMIN_TOKEN:?"))
+        self.assertEqual(token, gateway["NEWS_GATEWAY_ADMIN_TOKEN"])
+        self.assertIn("ALICE_WEB_NEWS_UPSTREAM=http://news-service:8080", self.env_example)
+
+    def test_automation_and_cleanup_require_explicit_opt_in(self):
+        env = self.news["environment"]
+        for key in ("NEWS_RSS_ENABLED", "NEWS_ENRICHMENT_ENABLED",
+                    "NEWS_CLASSIFICATION_ENABLED", "NEWS_RETENTION_CLEANUP_ENABLED"):
+            with self.subTest(setting=key):
+                self.assertEqual("${" + key + ":-false}", env[key])
+                self.assertIn(key + "=false", self.env_example)
+        self.assertEqual("${NEWS_ACTIVE_DAYS:-7}", env["NEWS_ACTIVE_DAYS"])
+        self.assertEqual("${NEWS_RETENTION_DAYS:-90}", env["NEWS_RETENTION_DAYS"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+)", script)
+        self.assertEqual(1, script.count("WriteAllText($envFile, $newText, $utf8)"))
+        self.assertEqual(1, script.count("WriteAllText($envFile, $original, $utf8)"))
+        self.assertEqual(2, script.count("& docker @base up -d --no-deps --force-recreate --wait news-service"))
+        self.assertLess(script.index("/actuator/health/readiness"),
+                        script.index("WriteAllText($envFile, $newText, $utf8)"))
+        self.assertLess(script.index("/api/news/status"),
+                        script.index("WriteAllText($envFile, $newText, $utf8)"))
         self.assertIn('WriteAllText($envFile, $original, $utf8)', script)
         self.assertNotIn("down -v", script)
         self.assertNotIn("production", script)
