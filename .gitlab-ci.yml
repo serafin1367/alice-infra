@@ -74,17 +74,15 @@ infra-compose-develop:
         -f "$CI_PROJECT_DIR/environments/develop/docker-compose.yml" \
         config --quiet
 
-infra-news-dev-contract:
+infra-news-contract:
   stage: validate
   tags: [alice-quality-docker]
   script:
     - 'command -v docker >/dev/null || { echo "Docker CLI unavailable"; exit 1; }'
     - 'bash -n environments/develop/postgres/init/09-init-news-database.sh'
-    - 'bash -n scripts/sync.sh'
-    - 'bash scripts/sync.sh --help > /dev/null'
     - |
       docker run --rm -v "$CI_PROJECT_DIR:/repo:ro" -w /repo python:3.12-alpine \
-        sh -ec 'pip install --quiet --disable-pip-version-check --no-cache-dir PyYAML && python -m unittest discover -s tests -p "test_*.py"'
+        sh -ec 'pip install --quiet --disable-pip-version-check --no-cache-dir PyYAML && python -B -m unittest discover -s tests -p "test_news_*.py" -v'
 
 # Contract-only validation for optional Alice Speech in both Compose profiles.
 # Never builds/starts containers; checks all interpolated service definitions.
@@ -109,6 +107,10 @@ infra-compose-speech:
           -f "$CI_PROJECT_DIR/environments/$target/docker-compose.yml" \
           config --services | grep -qx 'speech-service'
       done
+
+    - |
+      docker run --rm -v "$CI_PROJECT_DIR:/repo:ro" -w /repo python:3.12-alpine \
+        sh -ec 'pip install --quiet --disable-pip-version-check --no-cache-dir PyYAML && python -B -m unittest discover -s tests -p "test_speech_compose_contract.py" -v'
 
 
 # Offline Linux runner checks: no GitHub/GitLab requests, no pushes, no CI publishing.

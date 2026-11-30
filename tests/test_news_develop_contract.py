@@ -228,11 +228,50 @@ class NewsDevContractTest(unittest.TestCase):
             self.assertIn(line, self.env_example)
         self.assertIn("NEWS_RSS_ENABLED=false", self.env_example)
 
-    def test_production_compose_not_modified_for_news(self):
-        production = (ROOT / "environments" / "production" / "docker-compose.yml").read_text(
-            encoding="utf-8"
-        )
-        self.assertNotIn("news-service:", production)
+class NewsProductionContractTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        prod = ROOT / "environments" / "production"
+        cls.services = yaml.safe_load(
+            (prod / "docker-compose.yml").read_text(encoding="utf-8")
+        )["services"]
+        cls.news = cls.services["news-service"]
+        cls.env_example = (prod / ".env.example").read_text(encoding="utf-8")
+
+    def test_news_is_deployed_with_loopback_port(self):
+        self.assertEqual("../../../microservices/news", self.news["build"]["context"])
+        self.assertEqual("news-service", self.news["hostname"])
+        self.assertEqual(["127.0.0.1:${NEWS_PUBLIC_PORT:-19090}:8080"], self.news["ports"])
+
+    def test_news_uses_shared_database_and_broker(self):
+        env = self.news["environment"]
+        postgres = self.services["postgres"]["environment"]
+        for dependency in ("postgres", "rabbitmq"):
+            self.assertEqual("service_healthy", self.news["depends_on"][dependency]["condition"])
+        self.assertEqual("jdbc:postgresql://postgres:5432/${NEWS_DB_NAME:-alice_news}", env["DB_URL"])
+        self.assertEqual(postgres["NEWS_DB_USERNAME"], env["DB_USERNAME"])
+        self.assertEqual(postgres["NEWS_DB_PASSWORD"], env["DB_PASSWORD"])
+        self.assertTrue(env["DB_PASSWORD"].startswith("${NEWS_DB_PASSWORD:?"))
+        self.assertEqual("rabbitmq", env["RABBITMQ_HOST"])
+        self.assertEqual("5672", str(env["RABBITMQ_PORT"]))
+
+    def test_gateway_uses_internal_upstream_and_required_token(self):
+        gateway = self.services["alice-web"]["environment"]
+        self.assertEqual("${ALICE_WEB_NEWS_UPSTREAM:-http://news-service:8080}", gateway["NEWS_UPSTREAM"])
+        token = self.news["environment"]["NEWS_ADMIN_TOKEN"]
+        self.assertTrue(token.startswith("${NEWS_ADMIN_TOKEN:?"))
+        self.assertEqual(token, gateway["NEWS_GATEWAY_ADMIN_TOKEN"])
+        self.assertIn("ALICE_WEB_NEWS_UPSTREAM=http://news-service:8080", self.env_example)
+
+    def test_automation_and_cleanup_require_explicit_opt_in(self):
+        env = self.news["environment"]
+        for key in ("NEWS_RSS_ENABLED", "NEWS_ENRICHMENT_ENABLED",
+                    "NEWS_CLASSIFICATION_ENABLED", "NEWS_RETENTION_CLEANUP_ENABLED"):
+            with self.subTest(setting=key):
+                self.assertEqual("${" + key + ":-false}", env[key])
+                self.assertIn(key + "=false", self.env_example)
+        self.assertEqual("${NEWS_ACTIVE_DAYS:-7}", env["NEWS_ACTIVE_DAYS"])
+        self.assertEqual("${NEWS_RETENTION_DAYS:-90}", env["NEWS_RETENTION_DAYS"])
 
 
 if __name__ == "__main__":
