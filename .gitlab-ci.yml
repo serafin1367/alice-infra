@@ -40,6 +40,7 @@ infra-yaml:
       PY
       '
 
+# Validate root Compose (if present), DEV and PROD, including optional profiles.
 infra-compose:
   stage: validate
   tags: [alice-quality-docker]
@@ -48,33 +49,30 @@ infra-compose:
     - 'docker compose version >/dev/null || { echo "Docker Compose plugin unavailable"; exit 1; }'
     - |
       set -eu
-      found=0
       for file in compose.yml compose.yaml docker-compose.yml docker-compose.yaml; do
         if [ -f "$file" ]; then
-          found=1
           echo "Validating $file"
           docker compose -f "$file" config --quiet
         fi
       done
-      if [ "$found" -eq 0 ]; then
-        echo "No root-level Compose file; infrastructure Compose validation not applicable."
-      fi
+      for target in develop production; do
+        echo "Validating default and all Compose profiles: $target"
+        compose() {
+          COMPOSE_PROFILES= docker compose \
+            --project-directory "$CI_PROJECT_DIR/environments/$target" \
+            --env-file "$CI_PROJECT_DIR/environments/$target/.env.example" \
+            -f "$CI_PROJECT_DIR/environments/$target/docker-compose.yml" "$@"
+        }
+        compose config --quiet
+        compose --profile '*' config --quiet
+        services=$(compose config --services)
+        printf '%s\n' "$services" | grep -qx 'diagnostics-service'
+        all_services=$(compose --profile '*' config --services)
+        printf '%s\n' "$all_services" | grep -qx 'speech-service'
+      done
 
-# Validate DEV Compose including Alice News without starting containers or touching production.
-infra-compose-develop:
-  stage: validate
-  tags: [alice-quality-docker]
-  script:
-    - 'command -v docker >/dev/null || { echo "Docker CLI unavailable"; exit 1; }'
-    - 'docker compose version >/dev/null || { echo "Docker Compose plugin unavailable"; exit 1; }'
-    - |
-      docker compose \
-        --project-directory "$CI_PROJECT_DIR/environments/develop" \
-        --env-file "$CI_PROJECT_DIR/environments/develop/.env.example" \
-        -f "$CI_PROJECT_DIR/environments/develop/docker-compose.yml" \
-        config --quiet
-
-infra-news-contract:
+# Static integration contracts, not microservice business logic.
+infra-service-contracts:
   stage: validate
   tags: [alice-quality-docker]
   script:
@@ -82,36 +80,9 @@ infra-news-contract:
     - 'bash -n environments/develop/postgres/init/09-init-news-database.sh'
     - |
       docker run --rm -v "$CI_PROJECT_DIR:/repo:ro" -w /repo python:3.12-alpine \
-        sh -ec 'pip install --quiet --disable-pip-version-check --no-cache-dir PyYAML && python -B -m unittest discover -s tests -p "test_news_*.py" -v'
-
-# Contract-only validation for optional Alice Speech in both Compose profiles.
-# Never builds/starts containers; checks all interpolated service definitions.
-infra-compose-speech:
-  stage: validate
-  tags: [alice-quality-docker]
-  script:
-    - 'command -v docker >/dev/null || { echo "Docker CLI unavailable"; exit 1; }'
-    - 'docker compose version >/dev/null || { echo "Docker Compose unavailable"; exit 1; }'
-    - |
-      set -eu
-      for target in develop production; do
-        echo "Validating Alice Speech profile: $target"
-        docker compose --profile speech \
-          --project-directory "$CI_PROJECT_DIR/environments/$target" \
-          --env-file "$CI_PROJECT_DIR/environments/$target/.env.example" \
-          -f "$CI_PROJECT_DIR/environments/$target/docker-compose.yml" \
-          config --quiet
-        docker compose --profile speech \
-          --project-directory "$CI_PROJECT_DIR/environments/$target" \
-          --env-file "$CI_PROJECT_DIR/environments/$target/.env.example" \
-          -f "$CI_PROJECT_DIR/environments/$target/docker-compose.yml" \
-          config --services | grep -qx 'speech-service'
-      done
-
-    - |
-      docker run --rm -v "$CI_PROJECT_DIR:/repo:ro" -w /repo python:3.12-alpine \
-        sh -ec 'pip install --quiet --disable-pip-version-check --no-cache-dir PyYAML && python -B -m unittest discover -s tests -p "test_speech_compose_contract.py" -v'
-
+        sh -ec 'pip install --quiet --disable-pip-version-check --no-cache-dir PyYAML &&
+                python -B -m unittest discover -s tests -p "test_news_*.py" -v &&
+                python -B -m unittest discover -s tests -p "test_speech_compose_contract.py" -v'
 
 # Offline Linux runner checks: no GitHub/GitLab requests, no pushes, no CI publishing.
 infra-sync-shell:
@@ -128,24 +99,3 @@ infra-sync-shell:
                 bash -n environments/production/backup-production.sh &&
                 python -m unittest discover -s tests -p "test_sync_shell.py" -v &&
                 python -m unittest discover -s tests -p "test_speech_production_deploy.py" -v'
-
-
-# Validate both complete Compose models and require diagnostics in default profiles.
-infra-compose-diagnostics:
-  stage: validate
-  tags: [alice-quality-docker]
-  script:
-    - |
-      set -eu
-      for target in develop production; do
-        echo "Validating all Compose profiles: $target"
-        docker compose --profile '*' \
-          --project-directory "$CI_PROJECT_DIR/environments/$target" \
-          --env-file "$CI_PROJECT_DIR/environments/$target/.env.example" \
-          -f "$CI_PROJECT_DIR/environments/$target/docker-compose.yml" config --quiet
-        services=$(COMPOSE_PROFILES= docker compose \
-          --project-directory "$CI_PROJECT_DIR/environments/$target" \
-          --env-file "$CI_PROJECT_DIR/environments/$target/.env.example" \
-          -f "$CI_PROJECT_DIR/environments/$target/docker-compose.yml" config --services)
-        printf '%s\n' "$services" | grep -qx 'diagnostics-service'
-      done
