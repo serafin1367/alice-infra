@@ -58,3 +58,7 @@ To **granice odpowiedzialności**, nie decyzja o tworzeniu pięciu nowych mikros
 4. Ustalić politykę zapisywania informacji (jawne fakty vs automatyczne hipotezy).
 5. Przygotować testy jednostkowe logiki pamięci i plan późniejszych testów integracyjnych.
 6. Rozpisać Issues po weryfikacji kodu i zależności.
+
+## Zakres platform Web i Desktop (11.12.2026)
+
+Docelowo podobna funkcjonalność, z zakresem każdej funkcji ustalanym osobno: [decyzja](decisions/WEB_DESKTOP_SCOPE.md).

@@ -199,3 +199,7 @@ GitLab infra: `infra-compose-speech` waliduje oba profile przez
 `tests/test_speech_compose_contract.py`.
 Konfigurację i kod sprawdzono statycznie; nie wykonano zdalnego
 `docker compose up` ani testu z prawdziwym Windows workerem.
+
+## Weryfikacja dostępności (11.12.2026)
+
+Kod gateway.js potwierdza, że HTTP 200 z /health oznacza połączenie z RabbitMQ, nie gotowość wykonawcy. Do oceny TTS odrębnie sprawdzić /api/speech/tts/workers i kontrolowaną syntezę MP3. Centralnego STT nie potwierdzono. [Audyt LLM i Speech](audits/LLM_SPEECH_2026-12-11.md).

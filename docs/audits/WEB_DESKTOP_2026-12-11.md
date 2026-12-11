@@ -11,7 +11,7 @@ Zakres: wybrane integracje Media i News, odtwarzanie, różnice zakresu interfej
 | News: oznaczenie przeczytanego | public/news/experience.js changeState: PATCH /api/news/articles/{id}/state; dla isRead aktualizacja lokalna bez loadArticles. app.js zachowuje kartę w widoku nieprzeczytanych do następnego jawnego odświeżenia, aby zachować aktywny lektor. |
 | News: kontrakt | nginx/default.conf.template dopuszcza PATCH dla tej trasy; NewsReadingController w backendzie obsługuje PATCH. |
 | TTS News | Web ma oddzielne moduły narracji przeglądarkowej i FormsSpeech; zmiana widoku zatrzymuje obie narracje. |
-| Desktop | Osobna aplikacja pywebview/Python/JS; menu i config/services.json zawierają m.in. pogodę, kalendarz, pocztę, kontakty, pracę, zakupy, LLM. W sprawdzonym menu i konfiguracji brak osobnych modułów Media i News. Nie stwierdzono zatwierdzonego wymogu pełnej parytetowości interfejsów; nie klasyfikować automatycznie jako usterki. |
+| Desktop | Osobna aplikacja pywebview/Python/JS; menu i config/services.json zawierają m.in. pogodę, kalendarz, pocztę, kontakty, pracę, zakupy, LLM. W sprawdzonym menu i konfiguracji brak osobnych modułów Media i News. Użytkownik potwierdził docelowo podobną funkcjonalność obu interfejsów, ale zakres ustala osobno dla każdej funkcji; nie klasyfikować automatycznie jako usterki. [Decyzja](../decisions/WEB_DESKTOP_SCOPE.md). |
 
 ## Dokumentacja i ryzyka
 
