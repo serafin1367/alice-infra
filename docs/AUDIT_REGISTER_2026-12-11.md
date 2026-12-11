@@ -7,7 +7,7 @@ Priorytety P0 → P1 → P2 zatwierdzone przez użytkownika 11.12.2026. Kolejno�
 | SEC-01 | P0 | Weather | Kod zmieniony; odbiór otwarty | Usunięto literalny token, wstrzyknięcie przez WAQI_TOKEN, bezpieczne błędy; pozostały rotacja, konfiguracja DEV/PROD i testy | [WEATHER](audits/WEATHER_2026-12-11.md) |
 | SEC-02 | P0 | Smart Home / API | Zakres zmieniony; przełącznik zaimplementowany, odbiór otwarty | Jednoosobowy system: opcjonalne autonomiczne sterowanie AI; pozostałe ograniczenia jako propozycje rozwoju. Ochrona dostępu sieciowego do API pozostaje osobnym ryzykiem | [SMARTHOME](audits/SMARTHOME_2026-12-11.md), [decyzja](decisions/SMARTHOME_AI_AUTONOMY.md) |
 | SEC-03 | P0 | Health / Budget / pozostałe API | Architektura zatwierdzona; implementacja odłożona | Prywatna zaufana sieć, publiczny NGINX z HTTPS i Basic Auth, docelowo osobny token API dla mikroserwisu; minimalizacja zbędnego kontekstu i ochrona logów do przyszłej weryfikacji. Nie uznawać ryzyka za usunięte | [Decyzja R2](decisions/API_ACCESS_SECURITY.md), [HEALTH](audits/HEALTH_2026-12-11.md), [BUDGET](audits/BUDGET_2026-12-11.md) |
-| SEC-04 | P0 | Dashboard | Ryzyko | Ograniczenie sieciowych żądań serwera i uprawnień użytkownika | [SUPPLEMENT](audits/SUPPLEMENT_2026-12-11.md) |
+| SEC-04 | P0 | Dashboard | Kod zmieniony; odbiór otwarty | Sesja edycyjna 15 min, ikony wyłącznie dla zapisanych ID, kontrola origin przekierowań i ikon, zachowane RAM/cache i LAN. Ochrona DNS i wspólne tokeny API pozostają przyszłymi zadaniami | [Instrukcja](operations/DASHBOARD_EDIT_SECURITY.md), [SUPPLEMENT](audits/SUPPLEMENT_2026-12-11.md) |
 | DATA-01 | P1 | Budget | Ryzyko | Deduplikacja bez utraty prawidłowych transakcji, atomowy import, test współbieżności | [BUDGET](audits/BUDGET_2026-12-11.md) |
 | DATA-02 | P1 | Budget | Brak/ryzyko | Uzgadnianie sald i raport importu | [BUDGET](audits/BUDGET_2026-12-11.md) |
 | DATA-03 | P1 | Health | Potwierdzony/ryzyko | Natywny CSV: deduplikacja i zgodna walidacja dry-run/zapis | [HEALTH](audits/HEALTH_2026-12-11.md) |
@@ -49,3 +49,7 @@ Kod Weather: [41aa7d8](https://github.com/serafin1367/alice-microservices-weathe
 ## Decyzja SEC-03 — 11.12.2026
 
 Użytkownik zatwierdził docelowy standard dostępu do API i odłożył jego wdrożenie. Priorytet bezpieczeństwa pozostaje P0, ale zadanie nie blokuje przejścia do kolejnych pozycji bieżącego audytu. Nie zmieniano kodu, portów, sekretów ani NGINX. Nie potwierdzono rzeczywistej ochrony zewnętrznej instalacji. Szczegóły: [API_ACCESS_SECURITY](decisions/API_ACCESS_SECURITY.md).
+
+## Postęp SEC-04 — 11.12.2026
+
+Zmiany Dashboard i Web zapisano na main. Dodano konfigurację DEV/PROD. Brak hasła oznacza tryb odczytu. Nie uruchomiono wdrożenia ani nie potwierdzono CI. Szczegóły i kryteria odbioru: [DASHBOARD_EDIT_SECURITY](operations/DASHBOARD_EDIT_SECURITY.md).

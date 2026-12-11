@@ -49,3 +49,4 @@ Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczn
 - [WAQI — konfiguracja i rotacja tokenu (SEC-01)](operations/WAQI_TOKEN.md)
 - [Decyzja: autonomia Alice Smart Home](decisions/SMARTHOME_AI_AUTONOMY.md)
 - [Decyzja: docelowy standard dostępu do API (R2 / SEC-03, odłożony)](decisions/API_ACCESS_SECURITY.md)
+- [Dashboard — zabezpieczenie edycji i pobierania ikon (SEC-04)](operations/DASHBOARD_EDIT_SECURITY.md)

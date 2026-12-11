@@ -36,6 +36,7 @@ services:
       context: ../../../microservices/dashboard
     restart: unless-stopped
     environment:
+      DASHBOARD_EDIT_PASSWORD: ${DASHBOARD_EDIT_PASSWORD:-}
       PORT: 8088
       DASHBOARD_DATA_FILE: /data/dashboard.json
     volumes:
