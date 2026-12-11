@@ -78,7 +78,7 @@ Najczęściej słuchane utwory i wykonawcy, czas słuchania muzyki, historia odt
 
 ### P6. Kompletność anime
 
-Oddzielny widok niekompletnych serii, dokładna lista brakujących odcinków, wykrywanie powielonej numeracji i odcinków nieprawidłowo sklasyfikowanych. Wykorzystać istniejące oznaczenia kompletności oraz funkcję dodawania odcinków opisaną w [ANIME_UPLOAD.md](ANIME_UPLOAD.md). Uwzględniać serie nadal emitowane i nieznaną liczbę odcinków.
+Oddzielny widok niekompletnych serii, dokładna lista brakujących odcinków, wykrywanie powielonej numeracji i odcinków nieprawidłowo sklasyfikowanych. Wykorzystać istniejące oznaczenia kompletności oraz funkcję dodawania odcinków opisaną w [ANIME_UPLOAD.md](https://github.com/serafin1367/alice-microservices-media/blob/main/docs/ANIME_UPLOAD.md). Uwzględniać serie nadal emitowane i nieznaną liczbę odcinków.
 
 - Uzgodnione z użytkownikiem: osobna podstrona Alice Web → Media → Anime → Kompletność, prezentująca niekompletne serie, brakujące odcinki i sezony, powieloną numerację oraz błędnie sklasyfikowane odcinki. Zapewnić przejście do istniejącej funkcji dodawania odcinków. Rozróżniać serie zakończone i emitowane; dla emitowanych uwzględniać wyłącznie odcinki już wydane, o ile można to potwierdzić. Przy nieznanej liczbie odcinków nie deklarować kompletności bez wiarygodnych danych. Wykorzystać istniejące mechanizmy katalogu i metadanych zamiast tworzyć drugi niezależny mechanizm. Szczegółowe kryteria akceptacji ustalić podczas projektowania technicznego.
 

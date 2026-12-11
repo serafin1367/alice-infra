@@ -1,6 +1,6 @@
 # Centralny rejestr ustaleń audytu — 11.12.2026
 
-Robocze priorytety zaproponowane na podstawie ryzyka, nie zatwierdzony harmonogram. Potwierdzony oznacza obserwację w kodzie, nie odtworzony incydent. Wszystkie pozycje są otwarte lub wymagają weryfikacji. Rejestr grupuje ustalenia, nie zastępuje szczegółowych raportów ani GitLab Issues. P0: bezpieczeństwo, P1: integralność danych i stabilność, P2: optymalizacje i braki zakresu. Nie utworzono zadań w GitLab.
+Priorytety P0 → P1 → P2 zatwierdzone przez użytkownika 11.12.2026. Kolejność grup zatwierdzona; szczegółowe kryteria akceptacji i terminy ustalane przy realizacji. Potwierdzony oznacza obserwację w kodzie, nie odtworzony incydent. Wszystkie pozycje są otwarte lub wymagają weryfikacji. Rejestr grupuje ustalenia, nie zastępuje szczegółowych raportów ani GitLab Issues. P0: bezpieczeństwo, P1: integralność danych i stabilność, P2: optymalizacje i braki zakresu. Nie utworzono zadań w GitLab.
 
 | ID | Priorytet | Obszar | Status dowodu | Zadanie | Raport |
 | --- | --- | --- | --- | --- | --- |
@@ -38,6 +38,6 @@ Robocze priorytety zaproponowane na podstawie ryzyka, nie zatwierdzony harmonogr
 
 Alice Flow i pamięć trwała pozostają w roadmapie. P8 Media wycofane, nie przywracać organizatora; sprawdzić stan rollbacku. Web/Desktop docelowo podobne, zakres funkcji ustalany indywidualnie. Dodatkowe testy RabbitMQ i PostgreSQL pominięto decyzją użytkownika, nie oznaczać jako wykonanych.
 
-## Kolejność proponowana
+## Zatwierdzona kolejność prac
 
 Najpierw P0 i ryzyka utraty danych, potem poprawki raportowania i komend, następnie monitoring i regresje UI. Przed implementacją ustalić kryteria akceptacji i testy; nie dokonywać zmian produkcyjnych w ramach audytu.
