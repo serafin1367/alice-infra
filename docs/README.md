@@ -38,3 +38,6 @@ Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczn
 - [Audyt Health — 11.12.2026](audits/HEALTH_2026-12-11.md)
 
 - [Audyt Work — 11.12.2026](audits/WORK_2026-12-11.md)
+
+- [Audyt Weather — 11.12.2026](audits/WEATHER_2026-12-11.md)
+- [Audyt Smart Home — 11.12.2026](audits/SMARTHOME_2026-12-11.md)
