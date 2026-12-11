@@ -1,6 +1,6 @@
 # AliceAI — opis systemu i katalog komponentów
 
-> Stan katalogu: 2026-10-28. Opisy opracowano na podstawie README i struktury 17 repozytoriów `serafin1367/alice-*`. Wskazanie funkcji oznacza ich deklarowany zakres lub istnienie kodu, nie potwierdza testów end-to-end ani gotowości produkcyjnej.
+> Stan katalogu repozytoriów: 2026-12-11, według [mapy synchronizacji](../config/github-gitlab-projects.json), 21 projektów. Role pierwotnych komponentów pochodzą z opisu 2026-10-28; wskazanie funkcji nie potwierdza działania ani gotowości produkcyjnej.
 
 ## Wizja produktu
 
@@ -39,7 +39,7 @@ RabbitMQ, bazy danych, routing, monitoring i operacje)
 
 Diagram przedstawia **logiczne role**, a nie zweryfikowaną topologię produkcyjną. Nie każda usługa używa RabbitMQ; bezpośrednie połączenia HTTP są zależne od implementacji konkretnego modułu.
 
-## Katalog wszystkich 17 repozytoriów
+## Katalog 21 repozytoriów objętych synchronizacją
 
 ### Interfejsy i kanały dostępu
 
@@ -60,18 +60,26 @@ Diagram przedstawia **logiczne role**, a nie zweryfikowaną topologię produkcyj
 | [alice-microservices-shopping](https://github.com/serafin1367/alice-microservices-shopping) | Listy zakupów, pozycje, ceny planowane, katalog i synchronizacja zmian dla interfejsów. |
 | [alice-microservices-mail](https://github.com/serafin1367/alice-microservices-mail) | Konta pocztowe, wiadomości, wysyłka, historia, tagi i funkcje zarządzania pocztą. |
 | [alice-microservices-time_coordinator](https://github.com/serafin1367/alice-microservices-time_coordinator) | Kalendarz, Google Tasks, powiadomienia, timery i mechanizmy autoryzacji OAuth. |
-| [alice-weather](https://github.com/serafin1367/alice-weather) | Dane pogodowe, prognozy, ostrzeżenia, jakość powietrza, informacje astronomiczne i radiacyjne. |
+| [alice-microservices-weather](https://github.com/serafin1367/alice-microservices-weather) | Dane pogodowe, prognozy, ostrzeżenia, jakość powietrza, informacje astronomiczne i radiacyjne. |
 | [alice-microservices-smarthome](https://github.com/serafin1367/alice-microservices-smarthome) | Integracja Home Assistant, odczyt encji, bezpieczne sterowanie i konfiguracja modelu budynku 3D. |
 | [alice-microservices-media](https://github.com/serafin1367/alice-microservices-media) | Katalogowanie bibliotek audio/wideo, metadane, playlisty, streaming i rozpoznawanie anime; rozwój etapowy. |
+
+| [alice-microservices-work](https://github.com/serafin1367/alice-microservices-work) | Projekty, klienci, zadania, sesje pracy i integracja JIRA. |
+| [alice-news-service](https://github.com/serafin1367/alice-news-service) | Aktualności RSS, klasyfikacja, tłumaczenia i stan przeczytania. |
+| [alice-speech-service](https://github.com/serafin1367/alice-speech-service) | Usługi mowy i komunikacja z wykonawcami TTS/STT. |
 
 ### Zarządzanie węzłami i infrastruktura
 
 | Repozytorium | Odpowiedzialność |
 | --- | --- |
 | [alice-node](https://github.com/serafin1367/alice-node) | Agent instalowany na hostach: heartbeat, zdarzenia, odczyt dozwolonych plików, operacje systemowe i Git zgodnie z polityką dostępu. |
-| [alice-node-manager](https://github.com/serafin1367/alice-node-manager) | Rejestr węzłów i ich dostępności, telemetria oraz REST API dla zarządzania agentami. |
+| [alice-microservices-node-manager](https://github.com/serafin1367/alice-microservices-node-manager) | Rejestr węzłów i ich dostępności, telemetria oraz REST API dla zarządzania agentami. |
 | [alice-microservice-dashboard](https://github.com/serafin1367/alice-microservice-dashboard) | Trwała konfiguracja zakładek, grup, linków i ikon dashboardu oraz monitorowanie dostępności odnośników. |
 | [alice-infra](https://github.com/serafin1367/alice-infra) | Współdzielone konfiguracje uruchomieniowe, środowiska, dokumentacja infrastrukturalna i procedury operatorskie. |
+
+| [alice-diagnostics-service](https://github.com/serafin1367/alice-diagnostics-service) | Diagnostyka usług, węzłów i kolejek oraz raporty. |
+
+Repozytoria pomocnicze poza powyższą mapą: [alice-ci-reports](https://github.com/serafin1367/alice-ci-reports), [FormsSpeechMicroservice](https://github.com/serafin1367/FormsSpeechMicroservice) oraz [iot-workshop](https://github.com/serafin1367/iot-workshop). Nie wliczono ich do 21 projektów synchronizacji.
 
 **Uwaga nazewnicza:** repozytoria stosują zarówno prefiks `alice-microservice-`, jak i `alice-microservices-`. Nie zmieniać nazw bez oddzielnej migracji odwołań CI/CD, kontenerów, skryptów i zależności.
 

@@ -1,5 +1,7 @@
 # ALICE Infra
 
+**[Centralna dokumentacja projektu AliceAI](docs/README.md)** — wymagania, decyzje, architektura, roadmapa i standardy. Szczegóły API, modeli danych i implementacji są utrzymywane w repozytoriach komponentów zgodnie ze [standardem dokumentacji](docs/standards/DOCUMENTATION.md).
+
 ## Alice Speech — TTS przez RabbitMQ (2026-11-23)
 
 W profilach Docker Compose dostępna jest opcjonalna usługa `speech-service`
@@ -17,8 +19,9 @@ Dokładna konfiguracja, diagnostyka HTTP 503 i procedura wdrożenia:
 
 **AliceAI** to modularna platforma osobistego asystenta: interfejs WWW, aplikacja desktopowa i rozszerzenie przeglądarki korzystają z niezależnych mikroserwisów, lokalnych modeli LLM oraz integracji z urządzeniami i usługami zewnętrznymi. Projekt obejmuje wiedzę, pocztę, kalendarz, pogodę, finanse, zdrowie, zakupy, media, SmartHome oraz zdalne węzły wykonawcze. **Alice Infra** zapewnia wspólną warstwę infrastrukturalną i dokumentację środowisk.
 
-- **[Opis całego projektu i architektury](docs/PROJECT_OVERVIEW.md)** — role aplikacji, katalog wszystkich 17 repozytoriów, scenariusze integracyjne i zasady architektoniczne.
-- **[Centralna roadmapa GitHub Issues](docs/ISSUES.md)** — etapy R0–R8, zadania mikroserwisów i dynamiczne wyszukiwanie statusów.- **[Poglądowa roadmapa AliceAI](docs/ROADMAP.md) — kolejność prac R0–R8, zadania dla usług, zależności i kryteria ukończenia.
+- **[Opis całego projektu i architektury](docs/PROJECT_OVERVIEW.md)** — role aplikacji, katalog 21 repozytoriów objętych synchronizacją, scenariusze integracyjne i zasady architektoniczne.
+- **[Indeks zadań i roadmapy](docs/ISSUES.md)** — etapy R0–R8, zadania mikroserwisów i historyczne odnośniki; docelowo GitLab Issues.
+- **[Poglądowa roadmapa AliceAI](docs/ROADMAP.md) — kolejność prac R0–R8, zadania dla usług, zależności i kryteria ukończenia.
 
 ### Przegląd obszarów
 
@@ -31,7 +34,7 @@ Dokładna konfiguracja, diagnostyka HTTP 503 i procedura wdrożenia:
 | Dom i multimedia | SmartHome, Media |
 | Hosty i infrastruktura | Node, Node Manager, Infra |
 
-> Dokumenty opisują stan i zamierzenia na 28.10.2026. Sama obecność kodu lub opisu nie oznacza potwierdzenia produkcyjnej gotowości. Roadmapa jest propozycją, a nie harmonogramem zatwierdzonym terminowo.
+> Katalog repozytoriów zaktualizowano 11.12.2026; starsze sekcje audytowe zachowują daty historyczne. Sama obecność kodu lub opisu nie oznacza potwierdzenia produkcyjnej gotowości. Roadmapa jest propozycją, a nie harmonogramem zatwierdzonym terminowo.
 
 
 - **[Polityka CI/CD i źródła prawdy](docs/CI_CD_POLICY.md)** — GitLab wyłącznie do CI/CD; GitHub Actions zabronione; `alice-ci-reports` jako źródło wyników i zasady migracji Issues.
@@ -117,7 +120,7 @@ Repozytorium służy do przechowywania i zarządzania:
 
 Na obecnym etapie repozytorium celowo zachowuje minimalistyczną strukturę.
 
-Pierwszym planowanym komponentem współdzielonej infrastruktury jest **RabbitMQ**, ponieważ korzysta z niego wiele mikroserwisów ALICE i nie powinien być przypisany do repozytorium pojedynczej usługi.
+**RabbitMQ** ma konfigurację w `services/rabbitmq/` i środowiskach. Poniższe kolejne kroki są historyczną listą założeń, nie bieżącym statusem.
 
 ## Kolejne kroki
 

@@ -1,0 +1,19 @@
+# AliceAI — centralna dokumentacja projektowa
+
+To nadrzędne źródło wymagań, decyzji i architektury całego projektu. Dokumentacja API, danych i kodu znajduje się w repozytoriach komponentów wskazanych w katalogu.
+
+- [Standard dokumentacji](standards/DOCUMENTATION.md)
+- [Architektura i katalog 21 projektów](PROJECT_OVERVIEW.md)
+- [Wizja produktu](PRODUCT_VISION.md)
+- [Decyzje projektowe z 30.10.2026](PRODUCT_DECISIONS_2026-10-30.md)
+- [Alice Assistant](product/assistant/VISION.md)
+- [Alice Life — planer](product/life/PLANNER_V1_SPEC.md)
+- [Alice Media — wymagania i backlog](product/media/BACKLOG.md)
+- [Alice Media — rozwój P1–P12](product/media/DEVELOPMENT.md)
+- [Roadmapa](ROADMAP.md)
+- [Polityka CI/CD](CI_CD_POLICY.md) i [indeks zadań](ISSUES.md)
+- [Topologia usług](service-topology.md), [diagnostyka](DIAGNOSTICS.md), [wdrożenie Speech](SPEECH_DEPLOYMENT.md)
+- [Synchronizacja GitHub–GitLab](GITHUB_GITLAB_SYNC.md), [środowiska](../environments/README.md)
+- [Raporty CI](https://github.com/serafin1367/alice-ci-reports)
+
+Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczne nie są aktualnym wynikiem testów. Plan porządkowania: [standard](standards/DOCUMENTATION.md).
