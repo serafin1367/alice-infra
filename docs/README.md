@@ -21,3 +21,5 @@ Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczn
 - [Audyt Infra — 11.12.2026](audits/INFRA_2026-12-11.md)
 
 - [Audyt Media / Node / Node Manager — 11.12.2026](audits/MEDIA_NODE_2026-12-11.md)
+
+- [Audyt Web / Desktop — 11.12.2026](audits/WEB_DESKTOP_2026-12-11.md)
