@@ -116,20 +116,28 @@ Automatyczne proponowanie nazw plików i struktury katalogów na podstawie metad
 
 ### P9. Automatyczne skanowanie
 
-Rozbudowa harmonogramu automatycznego skanowania bibliotek, ustawień częstotliwości i kontroli zadań. Podstawowy harmonogram dobowy był już opisany w istniejącym backlogu; przed rozpoczęciem prac sprawdzić, które elementy wymagają rozszerzenia.
+**Pominięte.** Zachować dotychczasowe skanowanie co 24 godziny, skanowanie ręczne, anulowanie i wznawianie przerwanych skanów. Nie dodawać indywidualnych harmonogramów ani ustawień częstotliwości i godziny rozpoczęcia.
 
 ### P10. Rekomendacje Alice LLM
 
-
+**Odłożone.** Rekomendacje na podstawie biblioteki, metadanych i preferencji. Wrócić po P4a i P5, wyłącznie po ponownej decyzji użytkownika; nie powielać istniejących mechanizmów.
 
 ### P11. Kontrola integralności plików
 
-
+**Odłożone.** Zachować istniejący SHA-256; nie wdrażać dodatkowej okresowej kontroli, harmonogramu ani statusów plików. Powrót wymaga decyzji użytkownika.
 
 ### P12. Filmy i seriale
+
+**Odłożone.** Po ponownej decyzji użytkownika zweryfikować istniejące filmy i wykorzystać rozwiązania Anime zamiast ich powielania.
 
 Rozbudowa katalogu filmów i wprowadzenie obsługi seriali z sezonami, odcinkami, metadanymi oraz kontrolą kompletności. Szczegółowy zakres do ustalenia.
 
 ## Doprecyzowanie P4a
 
 Tytuły lokalne i zewnętrzne traktować jednakowo w rankingu, dostępność tylko informacyjnie; obejrzanych nie proponować jako nowych (nieobejrzane kontynuacje pozostają). Weryfikacja zgodności kodu osobnym zadaniem.
+
+## Historia decyzji i kolejności
+
+04.12.2026 uzgodniono kolejność P1 → P2 → P6 → P5 → P8 → P4a. Późniejsza decyzja wycofuje P8; nie jest to już element aktywnej kolejki. Pozostałe statusy określa tabela na początku dokumentu; kolejność historyczna nie jest nowym harmonogramem.
+
+Makiety i propozycje nawigacji z poprzedniej wersji są historyczne, nie opisują aktualnego UI. Szczegóły techniczne i pełny historyczny zapis pozostają dostępne z dokumentacji lokalnej Media.
