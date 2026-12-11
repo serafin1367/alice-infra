@@ -32,3 +32,5 @@ Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczn
 - [Audyt Knowledge — 11.12.2026](audits/KNOWLEDGE_2026-12-11.md)
 
 - [Audyt Shopping — 11.12.2026](audits/SHOPPING_2026-12-11.md)
+
+- [Audyt Budget — 11.12.2026](audits/BUDGET_2026-12-11.md)
