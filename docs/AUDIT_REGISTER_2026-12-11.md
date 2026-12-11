@@ -5,7 +5,7 @@ Priorytety P0 → P1 → P2 zatwierdzone przez użytkownika 11.12.2026. Kolejno�
 | ID | Priorytet | Obszar | Status dowodu | Zadanie | Raport |
 | --- | --- | --- | --- | --- | --- |
 | SEC-01 | P0 | Weather | Kod zmieniony; odbiór otwarty | Usunięto literalny token, wstrzyknięcie przez WAQI_TOKEN, bezpieczne błędy; pozostały rotacja, konfiguracja DEV/PROD i testy | [WEATHER](audits/WEATHER_2026-12-11.md) |
-| SEC-02 | P0 | Smart Home / API | Ryzyko | Autoryzacja sterowania, zakres encji i scen, potwierdzenia po stronie serwera | [SMARTHOME](audits/SMARTHOME_2026-12-11.md) |
+| SEC-02 | P0 | Smart Home / API | Zakres zmieniony; przełącznik zaimplementowany, odbiór otwarty | Jednoosobowy system: opcjonalne autonomiczne sterowanie AI; pozostałe ograniczenia jako propozycje rozwoju. Ochrona dostępu sieciowego do API pozostaje osobnym ryzykiem | [SMARTHOME](audits/SMARTHOME_2026-12-11.md), [decyzja](decisions/SMARTHOME_AI_AUTONOMY.md) |
 | SEC-03 | P0 | Health / Budget / pozostałe API | Do weryfikacji | Kontrola dostępu i minimalizacja danych przekazywanych do LLM | [HEALTH](audits/HEALTH_2026-12-11.md), [BUDGET](audits/BUDGET_2026-12-11.md) |
 | SEC-04 | P0 | Dashboard | Ryzyko | Ograniczenie sieciowych żądań serwera i uprawnień użytkownika | [SUPPLEMENT](audits/SUPPLEMENT_2026-12-11.md) |
 | DATA-01 | P1 | Budget | Ryzyko | Deduplikacja bez utraty prawidłowych transakcji, atomowy import, test współbieżności | [BUDGET](audits/BUDGET_2026-12-11.md) |

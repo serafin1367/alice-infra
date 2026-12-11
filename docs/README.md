@@ -47,3 +47,4 @@ Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczn
 - [Podsumowanie porządkowania dokumentacji](audits/SUMMARY_2026-12-11.md)
 
 - [WAQI — konfiguracja i rotacja tokenu (SEC-01)](operations/WAQI_TOKEN.md)
+- [Decyzja: autonomia Alice Smart Home](decisions/SMARTHOME_AI_AUTONOMY.md)
