@@ -10,7 +10,7 @@ W pierwszej kolejności ustabilizować platformę, bezpieczeństwo i integracje.
 | --- | --- | --- |
 | **R0 — Inwentaryzacja** | P0 | Lista usług, rzeczywistych endpointów i zależności; potwierdzona macierz uruchomień i README bez sprzecznych instrukcji. |
 | **R1 — Fundament infrastruktury** | P0 | Powtarzalne środowisko develop, konfiguracja RabbitMQ i baz, healthchecki, centralne logi, backup i restore sprawdzone testowo. |
-| **R2 — Bezpieczeństwo i tożsamość** | P0 | Autoryzacja w Alice Web/API, ochrona tokenów, polityki dostępu Alice Node i narzędzi LLM, kontrola operacji wrażliwych. |
+| **R2 — Bezpieczeństwo i tożsamość** | P0 | Ochrona dostępu z Internetu, sekrety, polityki narzędzi i operacji wrażliwych. Docelowy standard komunikacyjnych tokenów API per mikroserwis (SEC-03) zatwierdzony, realizacja odłożona: [decyzja architektoniczna](decisions/API_ACCESS_SECURITY.md). |
 | **R3 — Stabilizacja funkcji podstawowych** | P1 | Testy integracyjne Web ↔ usługi, obsługa błędów, spójny stan aplikacji, stabilne API. |
 | **R4 — Spójny asystent i wiedza** | P1 | Konwersacje LLM, kontekst dokumentów, ustandaryzowane narzędzia i możliwość audytu wywołań. |
 | **R5 — Moduły życia codziennego** | P1 | Uporządkowane scenariusze Calendar, Mail, Weather, Health, Shopping i Budget z trwałością danych. |
@@ -23,10 +23,10 @@ W pierwszej kolejności ustabilizować platformę, bezpieczeństwo i integracje.
 | Obszar | Najbliższe prace |
 | --- | --- |
 | **Alice Infra** | Mapowanie hostów i środowisk, monitoring, procedury awaryjne, backup/restore, CI. |
-| **Alice Web / Desktop / Extension** | Wspólna autoryzacja, spójne nawigowanie, obsługa błędów, panel konwersacji. |
+| **Alice Web / Desktop / Extension** | Docelowo wspólny standard technicznego dostępu do API (odłożony), spójne nawigowanie, obsługa błędów, panel konwersacji. |
 | **LLM / Knowledge** | Kontrola uprawnień narzędzi, solidne konteksty dokumentów, testy scenariuszy asystenta. |
 | **Node / Node Manager** | Polityki komend, raportowanie kondycji węzłów, timeouty i audyt działań. |
-| **Dashboard** | Uprawnienia per użytkownik, eksport/import, trwałość i odtwarzanie konfiguracji. |
+| **Dashboard** | Ochrona dostępu w systemie jednoosobowym, eksport/import, trwałość i odtwarzanie konfiguracji. |
 | **Weather** | Odporność na awarie dostawców, limity zapytań, walidacja synchronizacji. |
 | **Time Coordinator** | Stabilność OAuth, synchronizacja Calendar/Tasks, powiadomienia i integracja widoku dnia. |
 | **Mail** | Ochrona poświadczeń, stabilne kolejki i mechanizmy retry, retencja wiadomości. |
@@ -71,3 +71,4 @@ To dokument orientacyjny. Konkretne zadania powinny być rozpisywane jako Issues
 
 - Alice Flow i pamięć trwała pozostają w roadmapie: [wizja asystenta](product/assistant/VISION.md).
 - Alice Web: brak tworzenia wydarzeń całodniowych bezpośrednio w kalendarzu, do późniejszego uzupełnienia; backend i propozycje z poczty obsługują ten format. [Audyt kalendarza i poczty](audits/TIME_MAIL_2026-12-11.md).
+- R2 / SEC-03: zatwierdzono docelowy model bezpieczeństwa (prywatna zaufana sieć, publiczny NGINX z HTTPS i Basic Auth, osobny token API dla każdego mikroserwisu). Implementacja odłożona decyzją użytkownika, bez terminu; nie jest warunkiem kontynuacji bieżącego audytu. [Pełna decyzja](decisions/API_ACCESS_SECURITY.md).
