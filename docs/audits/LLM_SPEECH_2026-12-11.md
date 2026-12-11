@@ -29,3 +29,5 @@ Rewizje: LLM 5eceb719000d14149b4e47d236857caf526ecae3, Speech 5b406a5991e560cbfa
 - [Wizja Assistant](../product/assistant/VISION.md), [wdrożenie Speech](../SPEECH_DEPLOYMENT.md).
 
 Nie wykonano testów, wdrożenia ani zmian kodu. Dodatkowe kontrole PostgreSQL i RabbitMQ pominięte na wcześniejszą decyzję użytkownika.
+
+Decyzja użytkownika 11.12.2026: Alice Flow i pamięć trwała pozostają w roadmapie, poza kryteriami bieżącego odbioru.

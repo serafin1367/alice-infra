@@ -26,3 +26,5 @@ Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczn
 
 - [Decyzja: zakres Web i Desktop](decisions/WEB_DESKTOP_SCOPE.md)
 - [Audyt LLM / Speech — 11.12.2026](audits/LLM_SPEECH_2026-12-11.md)
+
+- [Audyt kalendarza i poczty — 11.12.2026](audits/TIME_MAIL_2026-12-11.md)

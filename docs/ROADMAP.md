@@ -66,3 +66,8 @@ To dokument orientacyjny. Konkretne zadania powinny być rozpisywane jako Issues
 ## Śledzenie prac — GitLab Issues
 
 [Centralny indeks etapów i zadań wykonawczych](ISSUES.md) zawiera odnośniki do 9 etapów w `alice-infra` i 17 Issues w repozytoriach komponentów. Odnośniki do GitHub Issues są historyczne; docelowy system zadań to GitLab Issues zgodnie z [polityką CI/CD](CI_CD_POLICY.md). Kompletność migracji nie została potwierdzona.
+
+## Ustalenia 11.12.2026
+
+- Alice Flow i pamięć trwała pozostają w roadmapie: [wizja asystenta](product/assistant/VISION.md).
+- Alice Web: brak tworzenia wydarzeń całodniowych bezpośrednio w kalendarzu, do późniejszego uzupełnienia; backend i propozycje z poczty obsługują ten format. [Audyt kalendarza i poczty](audits/TIME_MAIL_2026-12-11.md).

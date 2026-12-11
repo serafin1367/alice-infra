@@ -71,3 +71,7 @@ To kandydaci do API, nie istniejące kontrakty.
 - Wymagany audyt kodu LLM, Knowledge, Time Coordinator, Node/Node Manager i Web/Desktop, aby przypisać odpowiedzialności bez dublowania usług.
 - Do doprecyzowania: schemat pamięci, protokół delegacji, polityki zgód, modele priorytetów, metryki skuteczności, retencja danych, kanały głosowe.
 - Kolejny dokument: szczegółowa specyfikacja Alice Flow i kontrakt wykonania/delegacji.
+
+## Status zakresu — 11.12.2026
+
+Alice Flow i pamięć trwała pozostają w roadmapie zgodnie z decyzją użytkownika, bez wymogu realizacji w bieżącym etapie audytu.
