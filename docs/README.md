@@ -17,3 +17,5 @@ To nadrzędne źródło wymagań, decyzji i architektury całego projektu. Dokum
 - [Raporty CI](https://github.com/serafin1367/alice-ci-reports)
 
 Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczne nie są aktualnym wynikiem testów. Plan porządkowania: [standard](standards/DOCUMENTATION.md).
+
+- [Audyt Infra — 11.12.2026](audits/INFRA_2026-12-11.md)

@@ -82,4 +82,4 @@ GitLab w dalszym ciągu egzekwuje reguły fast-forward.
 
 Po ręcznym sprawdzeniu mapowania, uprawnień i dry-run można uruchamiać narzędzie cyklicznie z dedykowanego hosta lub harmonogramu CI z minimalnymi uprawnieniami. Nie zapisuj tokenów w pliku JSON, URL Git ani logach. Przy automatyzacji pilnuj, by jednocześnie działał tylko jeden proces synchronizacji.
 
-**Uwaga:** mapa obejmuje obecnie 20 projektów, w tym `work`, `news` i `alice-speech-service`. Przed pierwszą synchronizacją nowej instalacji zweryfikuj pozostałe adresy GitLab na podstawie Clone URL.
+**Uwaga:** mapa obejmuje 21 projektów (stan 11.12.2026), w tym `work`, `news`, `alice-speech-service` i `alice-diagnostics-service`. Przed pierwszą synchronizacją nowej instalacji zweryfikuj pozostałe adresy GitLab na podstawie Clone URL.

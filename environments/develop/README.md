@@ -13,15 +13,7 @@ Dokładna konfiguracja, diagnostyka HTTP 503 i procedura wdrożenia:
 
 
 
-Ten katalog zawiera lokalny stack developerski dla:
-- `postgres`
-- `rabbitmq`
-- `weather-service`
-- `time-coordinator-service`
-- `mail-service`
-- `work-service`
-- `shopping-service`
-- `mailhog`
+Ten katalog zawiera wspólny stack developerski. Pełna lista usług i portów: [topologia DEV i PROD](../../docs/service-topology.md). PostgreSQL 17 ma `max_connections=200`. Speech jest opcjonalny; MailHog i IoT Workshop są specyficzne dla DEV.
 
 Srodowisko `develop` jest odseparowane od `production`:
 - ma inne domyslne porty hosta,
@@ -139,3 +131,14 @@ Automatyczne RSS i LLM pozostają domyślnie wyłączone.
 
 Kompletne instrukcje (inicjalizacja istniejącego wolumenu, test API,
 włączanie RSS, diagnostyka): [NEWS.md](NEWS.md).
+
+## Selektywna aktualizacja DEV
+
+Z katalogu `environments/develop`, przy działającym Docker i przygotowanym `.env`:
+
+```powershell
+.\update-all.ps1 -PlanOnly
+.\update-all.ps1
+```
+
+`-PlanOnly` aktualizuje repozytoria i pokazuje plan, ale nie buduje ani nie odtwarza kontenerów; nie jest trybem bez zmian w Git. Skrypt pobiera kod z GitHub, chroni lokalne zmiany i odtwarza tylko usługi wymagające aktualizacji według zapisanego stanu źródeł/konfiguracji/obrazów. Przy pierwszym uruchomieniu bez stanu może przebudować wszystkie budowalne usługi. `-AssumeCurrentDeployed` to świadome przyjęcie aktualnych checkoutów i działających kontenerów jako stanu bazowego; nie łączyć z `-PlanOnly` przy pierwszym uruchomieniu. `-ForceRebuild` wymusza przebudowę budowalnych usług. Istniejące skrypty pull/rebuild pozostają dostępne. Nie wymuszać ponownej inicjalizacji baz przez usuwanie wolumenów.

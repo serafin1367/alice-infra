@@ -34,7 +34,10 @@ W pierwszej kolejności ustabilizować platformę, bezpieczeństwo i integracje.
 | **Health** | Dokończenie rzeczywiście brakujących elementów MVP; ochrona danych wrażliwych i historia pomiarów. |
 | **Shopping** | Integracja z Alice Web, kontrola dostępu, synchronizacja i dane katalogowe. |
 | **SmartHome** | Bezpieczne sceny i sterowanie, model 3D, testy integracji z Home Assistant. |
-| **Media** | Domknięcie testów V0.7/V0.8, metadane anime, kontrola dostępu i streaming. |
+| **Media** | [Centralne wymagania i statusy](product/media/DEVELOPMENT.md); audyt zgodności kodu. |
+| **News** | Weryfikacja RSS, klasyfikacji, tłumaczeń i integracji Web. |
+| **Speech** | Weryfikacja kolejek, TTS/STT i wykonawców. |
+| **Diagnostics** | Weryfikacja kontraktów monitoringu, alertów i raportów. |
 
 ## Definicja ukończenia etapu
 
@@ -60,6 +63,6 @@ To dokument orientacyjny. Konkretne zadania powinny być rozpisywane jako Issues
 
 [Powrót do katalogu komponentów](PROJECT_OVERVIEW.md).
 
-## Śledzenie prac w GitHub Issues
+## Śledzenie prac — GitLab Issues
 
-[Centralny indeks etapów i zadań wykonawczych](ISSUES.md) zawiera odnośniki do 9 etapów w `alice-infra` i 17 Issues w repozytoriach komponentów. Status realizacji należy sprawdzać w GitHub Issues, a nie ręcznie w tej roadmapie.
+[Centralny indeks etapów i zadań wykonawczych](ISSUES.md) zawiera odnośniki do 9 etapów w `alice-infra` i 17 Issues w repozytoriach komponentów. Odnośniki do GitHub Issues są historyczne; docelowy system zadań to GitLab Issues zgodnie z [polityką CI/CD](CI_CD_POLICY.md). Kompletność migracji nie została potwierdzona.
