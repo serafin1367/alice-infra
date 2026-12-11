@@ -36,3 +36,5 @@ Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczn
 - [Audyt Budget — 11.12.2026](audits/BUDGET_2026-12-11.md)
 
 - [Audyt Health — 11.12.2026](audits/HEALTH_2026-12-11.md)
+
+- [Audyt Work — 11.12.2026](audits/WORK_2026-12-11.md)
