@@ -265,6 +265,7 @@ services:
       rabbitmq:
         condition: service_healthy
     environment:
+      WAQI_TOKEN: ${WAQI_TOKEN:-}
       SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "5"
       SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE: "1"
       SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT: "30000"

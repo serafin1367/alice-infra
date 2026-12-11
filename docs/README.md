@@ -45,3 +45,5 @@ Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczn
 - [Audyt uzupełniający Dashboard / Extension / Diagnostics / News](audits/SUPPLEMENT_2026-12-11.md)
 - [Centralny rejestr ustaleń audytu](AUDIT_REGISTER_2026-12-11.md)
 - [Podsumowanie porządkowania dokumentacji](audits/SUMMARY_2026-12-11.md)
+
+- [WAQI — konfiguracja i rotacja tokenu (SEC-01)](operations/WAQI_TOKEN.md)

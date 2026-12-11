@@ -4,7 +4,7 @@ Priorytety P0 → P1 → P2 zatwierdzone przez użytkownika 11.12.2026. Kolejno�
 
 | ID | Priorytet | Obszar | Status dowodu | Zadanie | Raport |
 | --- | --- | --- | --- | --- | --- |
-| SEC-01 | P0 | Weather | Potwierdzony | Token WAQI w konfiguracji; rotacja i wstrzyknięcie sekretu | [WEATHER](audits/WEATHER_2026-12-11.md) |
+| SEC-01 | P0 | Weather | Kod zmieniony; odbiór otwarty | Usunięto literalny token, wstrzyknięcie przez WAQI_TOKEN, bezpieczne błędy; pozostały rotacja, konfiguracja DEV/PROD i testy | [WEATHER](audits/WEATHER_2026-12-11.md) |
 | SEC-02 | P0 | Smart Home / API | Ryzyko | Autoryzacja sterowania, zakres encji i scen, potwierdzenia po stronie serwera | [SMARTHOME](audits/SMARTHOME_2026-12-11.md) |
 | SEC-03 | P0 | Health / Budget / pozostałe API | Do weryfikacji | Kontrola dostępu i minimalizacja danych przekazywanych do LLM | [HEALTH](audits/HEALTH_2026-12-11.md), [BUDGET](audits/BUDGET_2026-12-11.md) |
 | SEC-04 | P0 | Dashboard | Ryzyko | Ograniczenie sieciowych żądań serwera i uprawnień użytkownika | [SUPPLEMENT](audits/SUPPLEMENT_2026-12-11.md) |
@@ -41,3 +41,7 @@ Alice Flow i pamięć trwała pozostają w roadmapie. P8 Media wycofane, nie prz
 ## Zatwierdzona kolejność prac
 
 Najpierw P0 i ryzyka utraty danych, potem poprawki raportowania i komend, następnie monitoring i regresje UI. Przed implementacją ustalić kryteria akceptacji i testy; nie dokonywać zmian produkcyjnych w ramach audytu.
+
+## Postęp SEC-01 — 11.12.2026
+
+Kod Weather: [41aa7d8](https://github.com/serafin1367/alice-microservices-weather/commit/41aa7d8d6dc9eb36c443b6749095819d2594e2d7). Konfiguracja Compose DEV/PROD i pliki przykładowe w Infra. Dodano testy jednostkowe, nie uruchomiono ich w audycie. Zadanie pozostaje otwarte do rotacji poprzedniego tokenu, wprowadzenia nowego sekretu w obu środowiskach i potwierdzenia CI oraz działania WAQI. [Instrukcja](operations/WAQI_TOKEN.md).
