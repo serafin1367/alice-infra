@@ -41,3 +41,7 @@ Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczn
 
 - [Audyt Weather — 11.12.2026](audits/WEATHER_2026-12-11.md)
 - [Audyt Smart Home — 11.12.2026](audits/SMARTHOME_2026-12-11.md)
+
+- [Audyt uzupełniający Dashboard / Extension / Diagnostics / News](audits/SUPPLEMENT_2026-12-11.md)
+- [Centralny rejestr ustaleń audytu](AUDIT_REGISTER_2026-12-11.md)
+- [Podsumowanie porządkowania dokumentacji](audits/SUMMARY_2026-12-11.md)
