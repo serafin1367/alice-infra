@@ -19,3 +19,5 @@ To nadrzędne źródło wymagań, decyzji i architektury całego projektu. Dokum
 Starsze dokumenty zachowują swoje ścieżki; daty audytów i statusy historyczne nie są aktualnym wynikiem testów. Plan porządkowania: [standard](standards/DOCUMENTATION.md).
 
 - [Audyt Infra — 11.12.2026](audits/INFRA_2026-12-11.md)
+
+- [Audyt Media / Node / Node Manager — 11.12.2026](audits/MEDIA_NODE_2026-12-11.md)
