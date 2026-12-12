@@ -220,6 +220,10 @@ main() {
     if [[ -z "$version" && -f "$dir/package.json" ]]; then
       version="$(sed -nE 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' "$dir/package.json" | head -n 1)"
     fi
+    if [[ -z "$version" && -f "$dir/pom.xml" ]]; then
+      version="$(awk '/<parent>/{parent=1} /<\/parent>/{parent=0;next} !parent && /<version>[^<]+<\/version>/{sub(/^.*<version>/,"");sub(/<\/version>.*$/,"");print;exit}' "$dir/pom.xml")"
+      [[ "$version" != *'${'* ]] || version=""
+    fi
     version="${version:-unknown}"
     compose build --build-arg "ALICE_GIT_COMMIT=$revision" --build-arg "ALICE_BUILD_TIME=$build_time" --build-arg "ALICE_VERSION=$version" "$service" || fail "Budowanie nieudane: $service"
   done
