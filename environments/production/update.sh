@@ -205,7 +205,24 @@ main() {
     grep -Fxq "$service" <<< "$running" || fail "$service nie dziala; nie uruchamiam infrastruktury automatycznie"
   done
   log "Budowanie: ${targets[*]}"
-  compose build "${targets[@]}" || fail "Budowanie nieudane; nie odtwarzam kontenerow."
+  # Build each component with its own checkout identity.
+  local revision version build_time
+  for service in "${targets[@]}"; do
+    for rel in "${!SERVICES[@]}"; do
+      [[ "${SERVICES[$rel]}" != "$service" ]] || break
+    done
+    [[ "${SERVICES[$rel]}" == "$service" ]] || fail "Brak repozytorium dla $service"
+    dir="$WORKSPACE_DIR/$rel"
+    [[ -z "$(git -C "$dir" status --porcelain --untracked-files=no)" ]] || fail "Lokalne zmiany: $rel"
+    revision="$(git -C "$dir" rev-parse HEAD)" || fail "Brak SHA: $rel"
+    build_time="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    version="$(git -C "$dir" describe --tags --exact-match HEAD 2>/dev/null || true)"
+    if [[ -z "$version" && -f "$dir/package.json" ]]; then
+      version="$(sed -nE 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"([^"]+)".*/\1/p' "$dir/package.json" | head -n 1)"
+    fi
+    version="${version:-unknown}"
+    compose build --build-arg "ALICE_GIT_COMMIT=$revision" --build-arg "ALICE_BUILD_TIME=$build_time" --build-arg "ALICE_VERSION=$version" "$service" || fail "Budowanie nieudane: $service"
+  done
   for service in "${targets[@]}"; do
     if [[ "$service" == speech-service ]]; then backup_speech || fail "Backup Speech nieudany"; fi
     log "Odtwarzanie: $service"
