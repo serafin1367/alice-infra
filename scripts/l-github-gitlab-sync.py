@@ -108,7 +108,8 @@ def main():
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         results = list(executor.map(lambda project: sync_project(project, cfg, branch, apply), projects))
     for item in results:
-        print(f"{item['github']}: {item['status']}")
+        print(f"{item['github']}: {item['status']}" +
+              (f" | {item['detail']}" if item["detail"] else ""), flush=True)
     report = {"schema_version": 1, "generated_at": iso(), "mode": "apply" if apply else "dry-run", "workers": args.workers,
               "projects": results}
     report_file.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -122,11 +123,18 @@ def main():
         try:
             completed = subprocess.run([sys.executable, str(collector)], env=env, timeout=900, check=False)
             if completed.returncode:
-                print("CI report collection/publish failed", file=sys.stderr)
+                print(f"CI report collection/publish failed (exit code {completed.returncode})", file=sys.stderr)
                 sync_failed = True
         except (OSError, subprocess.TimeoutExpired) as exc:
             print(f"CI report collection failed: {type(exc).__name__}", file=sys.stderr)
             sync_failed = True
+    failed = [x for x in results if x["status"] in ("ERROR", "DIVERGED")]
+    print(f"Sync summary: {len(results) - len(failed)}/{len(results)} repositories OK; {len(failed)} failed", flush=True)
+    for item in failed:
+        print(f"ERROR {item['github']} -> {item['gitlab']} [{item['branch']}]: "
+              f"{item['status']}: {item['detail']}", file=sys.stderr, flush=True)
+    if sync_failed:
+        print(f"Sync failed; repository report: {report_file.resolve()}", file=sys.stderr, flush=True)
     return 1 if sync_failed else 0
 
 if __name__ == "__main__":
