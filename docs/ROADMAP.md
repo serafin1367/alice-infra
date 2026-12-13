@@ -34,7 +34,7 @@ W pierwszej kolejności ustabilizować platformę, bezpieczeństwo i integracje.
 | **Health** | Dokończenie rzeczywiście brakujących elementów MVP; ochrona danych wrażliwych i historia pomiarów. |
 | **Shopping** | Integracja z Alice Web, kontrola dostępu, synchronizacja i dane katalogowe. |
 | **SmartHome** | Bezpieczne sceny i sterowanie, model 3D, testy integracji z Home Assistant. |
-| **Media** | [Centralne wymagania i statusy](product/media/DEVELOPMENT.md); audyt zgodności kodu. |
+| **Media** | **Bieżące zadanie (13.12.2026): Książki, BOOK-P01** — [wymagania i plan BOOK](product/media/BOOKS_SPEC.md); [pozostałe wymagania i statusy](product/media/DEVELOPMENT.md). |
 | **News** | Weryfikacja RSS, klasyfikacji, tłumaczeń i integracji Web. |
 | **Speech** | Weryfikacja kolejek, TTS/STT i wykonawców. |
 | **Diagnostics** | Weryfikacja kontraktów monitoringu, alertów i raportów. |
