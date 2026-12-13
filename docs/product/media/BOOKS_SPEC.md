@@ -139,7 +139,7 @@ Bieżąca kolejka: naprawa i ponowna weryfikacja CI BOOK-P01 → BOOK-P02 → BO
 
 ## 7. Bramka CI BOOK-P01 — weryfikacja 13.12.2026
 
-Źródło: [alice-ci-reports/index.json](https://github.com/serafin1367/alice-ci-reports/blob/e4a29e353a984c4749340a707f89b2ecf5cea387/index.json), wygenerowany 2026-12-13 12:46:04 UTC (13:46 CET). Raporty dotyczą dokładnie commitów P01. Statusy:
+Źródło: [alice-ci-reports/index.json](https://github.com/serafin1367/alice-ci-reports/blob/main/index.json), wygenerowany 2026-12-13 12:46:04 UTC (13:46 CET). Raporty dotyczą dokładnie commitów P01. Statusy:
 
 | Komponent | SHA | Pipeline GitLab | Testy jednostkowe | Wynik |
 | --- | --- | --- | --- | --- |
