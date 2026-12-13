@@ -4,7 +4,7 @@ Status: wymagania zaakceptowane w rozmowie; nie oznacza implementacji. Zakres: j
 
 ## Bieżące zadanie — 13.12.2026
 
-**Alice Media — Książki (BOOK)** — prototyp i decyzje K1–K14 zatwierdzone przez użytkownika. BOOK-P01 i podstawowy kod P02a–d zapisane; **bieżące BOOK-P02c.2** (izolacja zasobów), dalej P02d.2 (uzgodnienie plików), P02e–f i P03. Naprawy CI odłożone na końcową weryfikację zgodnie z decyzją użytkownika. [Zatwierdzona specyfikacja i szczegółowy plan](BOOKS_SPEC.md). Pozostałe historyczne zadania zachowują swoje statusy.
+**Alice Media — Książki (BOOK)** — prototyp i decyzje K1–K14 zatwierdzone przez użytkownika. BOOK-P01, P02a–d i P02c.2 zapisane; **bieżące BOOK-P02d.2** (uzgodnienie plików), dalej P02e–f i P03. Naprawy CI odłożone na końcową weryfikację zgodnie z decyzją użytkownika. [Zatwierdzona specyfikacja i szczegółowy plan](BOOKS_SPEC.md). Pozostałe historyczne zadania zachowują swoje statusy.
 
 ## Priorytety i zależności
 - **P1 (najbliższe prace):** spójne indeksowanie SHA-256, źródła offline, skan co 24 h, pełna paginacja muzyki, kolejka i losowanie całej biblioteki.
