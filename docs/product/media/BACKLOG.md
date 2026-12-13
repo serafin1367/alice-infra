@@ -2,6 +2,10 @@
 
 Status: wymagania zaakceptowane w rozmowie; nie oznacza implementacji. Zakres: jeden użytkownik; multimedia na lokalnych dyskach Alice Node, w tym okresowo odłączanych archiwach. Brak wymogu natywnego SMB/NFS.
 
+## Bieżące zadanie — 13.12.2026
+
+**Alice Media — Książki (BOOK)** — prototyp i decyzje K1–K14 zatwierdzone przez użytkownika. Następny krok: **BOOK-P01** (audyt kontraktów, migracje i rejestracja nowego typu biblioteki), następnie BOOK-P02 i BOOK-P03. [Zatwierdzona specyfikacja i szczegółowy plan](BOOKS_SPEC.md). Pozostałe historyczne zadania zachowują swoje statusy.
+
 ## Priorytety i zależności
 - **P1 (najbliższe prace):** spójne indeksowanie SHA-256, źródła offline, skan co 24 h, pełna paginacja muzyki, kolejka i losowanie całej biblioteki.
 - **P2:** ścieżki audio i napisy w MKV/MP4, lokalne SRT/ASS/SSA, preferencje językowe.
