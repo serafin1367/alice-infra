@@ -26,3 +26,20 @@ Rozróżnić publikację/konkretne wydanie i plik fizyczny. Proponowane tabele b
 - Skan niezmienionego pliku wykorzystuje cache SHA-256; zmieniony plik otrzymuje aktualny hash. Nie oznaczać plików offline jako utraconych po niepełnym skanie.
 - Kreator zachowuje ręczne metadane; różne formaty, wydania i backupy są rozróżniane.
 - Testy jednostkowe zgodnie z polityką Infra, następnie uzgodniona weryfikacja DEV. Brak wdrożenia produkcyjnego na etapie prototypu.
+
+
+## P0.1 — Szczegóły publikacji i czytnik PDF (2026-12-13)
+Prototyp Alice Web udostępnia osobne widoki z adresowalnymi parametrami URL:
+- `/media/books-prototype.html?view=library&book=1` — szczegóły publikacji.
+- `/media/books-prototype.html?view=library&book=1&read=0` — czytnik pierwszego przykładowego pliku PDF.
+
+Widok szczegółów zawiera okładkę, tytuł, autora, kategorię, język, ISBN, wydawcę, rok, opis, status czytania, ulubione i tabelę powiązanych plików. Użytkownik może ręcznie zmienić opis i wybrać lokalną okładkę JPG/PNG/WEBP (do 10 MB). Brak okładki wyświetla zastępczą grafikę. Wszystkie zmiany pozostają w pamięci strony; opisy przykładowe są oznaczone jako poglądowe. Nawigacja wstecz/dalej działa przez History API.
+
+Czytnik osadza natywny podgląd PDF przeglądarki. Umożliwia wybranie lokalnego PDF (bez wysyłania), otwarcie w nowej karcie i pełny ekran, gdy przeglądarka go obsługuje. Wygenerowany PDF ma trzy strony demonstracyjne i nie stanowi treści wybranej książki. Pozostałe formaty są oznaczone jako nieobsługiwane w prototypie. Brak podłączenia do Node i zapisu pozycji czytania. Zweryfikowano składnię JavaScript, strukturę odnośników xref, długości strumieni i liczbę stron wygenerowanego PDF; test przeglądarkowy w DEV pozostaje do wykonania.
+
+### Projekt docelowego czytnika (do zatwierdzenia)
+- PDF: rozważyć lokalnie dostarczony PDF.js, z paskiem narzędzi, miniaturami, spisem treści, wyszukiwaniem, powiększeniem, dopasowaniem strony i pełnym ekranem. Zweryfikować zgodność z HTTP Range, właściwym typem MIME, autoryzacją i obsługą odłączonego Node.
+- EPUB: osobny renderer z izolacją aktywnej zawartości publikacji; regulacja kroju i wielkości tekstu oraz pozycja logiczna (np. CFI).
+- TXT: bezpieczne wyświetlanie tekstu, bez interpretacji HTML. DJVU, MOBI, AZW i dokumenty Office: początkowo pobieranie; konwersja tylko po decyzji, bez modyfikacji oryginału.
+- Postęp, zakładki i ostatnio czytane: zapisywać według identyfikatora publikacji i konkretnego pliku; dla PDF numer strony oraz opcjonalne ustawienia widoku, dla EPUB lokalizację logiczną. Zmiana zawartości pliku wymaga walidacji zapisanej pozycji.
+- Rzeczywista okładka/opis: z zatwierdzonych metadanych i plików powiązanych przez Media; nie pobierać treści publikacji z niezweryfikowanych źródeł. Nie używać fikcyjnych hashy, rozmiarów ani statusów dostępności.
