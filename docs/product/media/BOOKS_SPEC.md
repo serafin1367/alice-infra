@@ -177,3 +177,7 @@ Raport z 14:16:35 UTC: Media [1452](http://gitlab.mbb.net.pl/alice/microservices
 ## 11. Przygotowanie BOOK-P02 — 13.12.2026
 
 Web [pipeline 1454](http://gitlab.mbb.net.pl/alice/alice-web/-/pipelines/1454) dla 17e7616 jest PENDING w raporcie z 14:25 UTC; wynik 1449 dotyczy starszej wersji. Dokończono kontrolę źródłową nawigacji (37/37 sprawdzonych przypadków pięciu zestawów, emulacja, nie pełne CI). Zapisano [audyt gotowości BOOK-P02](BOOKS_P02_READINESS.md) z rzeczywistymi punktami integracji, ryzykami i propozycją kontraktu wersjonowanego oraz kryteriami testowymi. Nie jest to rozpoczęcie implementacji P02 ani zniesienie bramki P01. Dziennik bieżący: [changelog](../../../changelog_2026_12_13.log).
+
+## 12. BOOK-P01-CI — kontrola raportu 14:32 UTC
+
+Web 1454 / 17e7616: 251/264, 13 błędów (spadek o 3); pozostałe joby failed: 4355 test i 4357 navigation-browser. Node i Media nadal SUCCESS. W [bc0389e](https://github.com/serafin1367/alice-web/commit/bc0389e5638ece1776e375f4ea09d00f040b7c84) zachowano filtr Tapety przy przejściu do centralnych duplikatów, poprawiono model DOM i kontrakt testów galerii oraz dodano reporter spec w hostowym jobie. [be78a75](https://github.com/serafin1367/alice-web/commit/be78a75bb8a00f6bd9193b3d1505eaeae72c8e4f) poprawia zakres asercji. Pięć przypadków galerii przechodzi w emulacji JS; pełne CI oczekuje. Nie zmieniono kontraktu skanowania ani nie aktywowano BOOK. Szczegóły: [changelog](../../../changelog_2026_12_13.log).
