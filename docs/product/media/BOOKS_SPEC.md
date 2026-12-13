@@ -1,6 +1,6 @@
 # Alice Media — Książki: bieżące zadanie, wymagania i plan
 
-> Decyzja użytkownika: 2026-12-13. **Status: BIEŻĄCE ZADANIE — wymagania zatwierdzone, BOOK-P01 zaimplementowany w kodzie, bramka CI niezaliczona; BOOK-P02 wstrzymany.** Prototyp zaakceptowany. Bieżące zadanie: diagnostyka i naprawa CI przed BOOK-P02. Ten dokument stanowi źródło prawdy dla Książek; zastępuje niezdecydowane warianty z [protokołu prototypowania](BOOKS_PROTOTYPE.md). Nie oznacza wdrożenia.
+> Decyzja użytkownika: 2026-12-13. **Status: BIEŻĄCE ZADANIE — wymagania zatwierdzone, BOOK-P01 zaimplementowany w kodzie; BOOK-P02a kontrakt transportu zapisany, implementacja kontynuowana; CI do weryfikacji końcowej.** Prototyp zaakceptowany. Bieżące zadanie: BOOK-P02b — klasyfikacja plików książek. Ten dokument stanowi źródło prawdy dla Książek; zastępuje niezdecydowane warianty z [protokołu prototypowania](BOOKS_PROTOTYPE.md). Nie oznacza wdrożenia.
 
 ## 1. Zatwierdzone decyzje
 
@@ -127,7 +127,7 @@ Testy jednostkowe zgodnie z Unit Test Gate, raporty GitLab w alice-ci-reports, d
 **Akceptacja:** wyniki testów powiązane z commitami, brak regresji istniejących bibliotek, udokumentowane ograniczenia. Testy integracyjne/odpornościowe i formalne potwierdzenie DEV dopiero zgodnie z osobną zgodą i obowiązującą polityką; brak dowodu nie oznacza gotowości produkcyjnej.
 
 ## 5. Śledzenie
-Bieżąca kolejka: naprawa i ponowna weryfikacja CI BOOK-P01 → BOOK-P02 → BOOK-P03. Kolejne etapy zgodnie z zależnościami. Aktualizować status po faktycznym wykonaniu i dowodach, nie po samym planie. Zadania wykonawcze docelowo w GitLab Issues zgodnie z [polityką CI/CD](../../CI_CD_POLICY.md); ten zapis w Infra jest bieżącym zadaniem dokumentacyjnym, nie utworzonym zgłoszeniem GitLab.
+Bieżąca kolejka: BOOK-P02a (kod zapisany) → BOOK-P02b → P02c–f → BOOK-P03 i dalsze etapy → końcowa diagnostyka i naprawa CI. Decyzja użytkownika z 13.12.2026: nie wstrzymywać kolejnych prac implementacyjnych z powodu błędów CI; rejestrować je i naprawić na końcu prac nad Książkami. Nie wyłączać testów, nie oznaczać niezweryfikowanego kodu jako zaliczonego, nie wdrażać na produkcję bez końcowej weryfikacji. Zabezpieczenia runtime BOOK pozostają do ukończenia P02. Kolejne etapy zgodnie z zależnościami. Aktualizować status po faktycznym wykonaniu i dowodach, nie po samym planie. Zadania wykonawcze docelowo w GitLab Issues zgodnie z [polityką CI/CD](../../CI_CD_POLICY.md); ten zapis w Infra jest bieżącym zadaniem dokumentacyjnym, nie utworzonym zgłoszeniem GitLab.
 
 ## 6. Status wykonania BOOK-P01 — 13.12.2026
 
@@ -181,3 +181,12 @@ Web [pipeline 1454](http://gitlab.mbb.net.pl/alice/alice-web/-/pipelines/1454) d
 ## 12. BOOK-P01-CI — kontrola raportu 14:32 UTC
 
 Web 1454 / 17e7616: 251/264, 13 błędów (spadek o 3); pozostałe joby failed: 4355 test i 4357 navigation-browser. Node i Media nadal SUCCESS. W [bc0389e](https://github.com/serafin1367/alice-web/commit/bc0389e5638ece1776e375f4ea09d00f040b7c84) zachowano filtr Tapety przy przejściu do centralnych duplikatów, poprawiono model DOM i kontrakt testów galerii oraz dodano reporter spec w hostowym jobie. [be78a75](https://github.com/serafin1367/alice-web/commit/be78a75bb8a00f6bd9193b3d1505eaeae72c8e4f) poprawia zakres asercji. Pięć przypadków galerii przechodzi w emulacji JS; pełne CI oczekuje. Nie zmieniono kontraktu skanowania ani nie aktywowano BOOK. Szczegóły: [changelog](../../../changelog_2026_12_13.log).
+
+## 13. BOOK-P02a — kontrakt transportowy i zmiana kolejności prac (13.12.2026)
+
+Decyzja użytkownika z 13.12.2026: nie wstrzymywać kolejnych prac implementacyjnych z powodu błędów CI; rejestrować je i naprawić na końcu prac nad Książkami. Nie wyłączać testów, nie oznaczać niezweryfikowanego kodu jako zaliczonego, nie wdrażać na produkcję bez końcowej weryfikacji. Zabezpieczenia runtime BOOK pozostają do ukończenia P02. Ten punkt zastępuje wcześniejszą decyzję o blokowaniu implementacji przez Web CI; poprzednie sekcje dokumentują historię.
+
+- Node [41f2dd2](https://github.com/serafin1367/alice-node/commit/41f2dd28d9e0a41c594ae2047b0d4cb0e16fe14f), [fd87815](https://github.com/serafin1367/alice-node/commit/fd8781578ccbafbc36c6baa902e3ae0da384dadf): RPC MEDIA_CAPABILITIES, wersja bookScanProtocol=1, bookScanReady=false. BOOK START/CHECK i zdarzenia zawierają rodzaj i wersję; brak zgodnej autoryzacji lub legacy ALLOW nie upoważnia do dostępu. Dotychczasowa blokada skanowania pozostaje. Testy nowego kontraktu oraz dostosowanie danych testowych do jego jawnej autoryzacji.
+- Media [4319ca3](https://github.com/serafin1367/alice-microservices-media/commit/4319ca3998b09e392114700db87577935cbe60e2): GET /libraries/{id}/book-scan-capability tylko dla BOOK; rozpoznanie statusu UNAVAILABLE / UNSUPPORTED / NOT_READY / READY i niezależne scanEnabled=false. Gate pobiera kind z DB; ingest odrzuca BOOK BATCH/DONE i pozostałe przedwczesne wyniki bez zmian dostępności plików. Ręczne/dobowe/wznawiane skany wciąż zablokowane. Weryfikacja Java i runtime oczekuje. Preflight przy dispatchu i aktywna autoryzacja zostaną dokończone w P02e, kiedy skaner i ingest będą gotowe.
+- Web 1458 / be78a75 pending w raporcie 14:40:27 UTC; wcześniejszy Web 1454 miał 13 nieudanych testów. Media 1452 (254/254) i Node 1451 (99/99) dotyczą starszych commitów, nie potwierdzają P02a. Błędy pozostawiono do końcowego etapu.
+- Następne: P02b — klasyfikacja formatów i plików towarzyszących. Status P02a: kod przygotowawczy zapisany, bez uruchamiania skanowania. Szczegóły w [dzienniku](../../../changelog_2026_12_13.log).

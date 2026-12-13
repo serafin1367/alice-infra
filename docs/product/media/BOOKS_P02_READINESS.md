@@ -1,6 +1,6 @@
 # BOOK-P02 — audyt gotowości i kolejność zmian
 13.12.2026 — przygotowanie, NIE implementacja ani zgoda na odblokowanie.
-Wymagania nadrzędne: [BOOKS_SPEC](BOOKS_SPEC.md). Bramka P01 obowiązuje.
+Wymagania nadrzędne: [BOOKS_SPEC](BOOKS_SPEC.md). Aktualizacja decyzji: implementację kontynuujemy mimo błędów CI, weryfikacja/naprawa końcowa; aktywacja runtime dopiero po ukończeniu zabezpieczeń P02.
 Odczytane wersje bazowe: Media 65ddb3e, Node 27493aa, Web 17e7616.
 
 ## Stan zastany i zagrożenia
@@ -14,7 +14,7 @@ Odczytane wersje bazowe: Media 65ddb3e, Node 27493aa, Web 17e7616.
 - MediaIngest używa warunku relative.contains(".."), podczas gdy cache sprawdza segmenty. Dla kolekcji książek z nazwami zawierającymi dwie kropki trzeba uzgodnić bezpieczną walidację segmentów po obu stronach; odrzucenie pliku nie może skutkować fałszywym kompletnym skanem.
 - Obecny skaner przy ścieżce real poza root pomija plik bez podwyższenia skipped; przy BOOK należy jawnie rozróżniać świadomie wykluczony typ od niepełnego/niebezpiecznego odczytu. Nie dopuszczać do oznaczania wcześniejszych plików jako niedostępnych po niepełnej operacji.
 
-## Propozycja techniczna do realizacji po zielonym P01
+## Propozycja techniczna i kolejność realizacji
 1. P02a: dodać jawny negocjowany kontrakt (proponowane MEDIA_CAPABILITIES, bookScanProtocol=1). RPC preflight w Media przed utworzeniem lub wznowieniem BOOK jobu; brak odpowiedzi, starszy format, nieznane polecenie lub wyłączona funkcja oznaczają brak dispatch. W START/CHECK nowy Node przekazuje wersję BOOK; gate sprawdza ją względem rodzaju biblioteki odczytanego z DB, nie ufa wyłącznie żądaniu. Zdarzenia BOOK zawierają wersję protokołu; ingest odrzuca niekompatybilne BATCH/DONE, nie modyfikując dostępności. Zachować legacy dla pozostałych typów. Opcjonalny feature flag domyślnie false do momentu weryfikacji zgodności komponentów; preflight nie zastępuje walidacji START (możliwa podmiana wersji między RPC i startem).
 2. P02b: oddzielna klasyfikacja BOOK (PDF EPUB TXT; MOBI AZW AZW3 DJVU DJVU2 DOC DOCX RTF HTML; ZIP RAR 7z; pliki towarzyszące). Przypisać fizyczny media_type=BOOK dla zaakceptowanego zakresu, techniczny format i sugerowaną rolę jako dodatkowe metadane. Nie tworzyć publikacji i nie uznawać samodzielnego obrazu za książkę. Zwykłe pliki tekstowe/HTML, opisy i obrazy są co najwyżej kandydatami/załącznikami, nie zatwierdzonymi publikacjami. Nie otwierać archiwów jako kontenerów do P06 (EPUB jako własny format dopuszcza ograniczony odczyt metadanych).
 3. P02c: odczyt ograniczonych metadanych lokalnych z bezpiecznych parserów (PDF/EPUB, jawny book.json; nazwa/ścieżka jako sugestia). Bez wykonywania makr, skryptów, pobierania zewnętrznych zasobów lub OCR. Limit bajtów, liczby wpisów i czasu; XML bez zewnętrznych encji. Awaria parsera zachowuje plik i hash; raportuje stan metadanych osobno. Metadane sugestii nie zastępują zatwierdzonych danych. Dobór zależności po sprawdzeniu wersji/licencji.
@@ -34,3 +34,6 @@ Odczytane wersje bazowe: Media 65ddb3e, Node 27493aa, Web 17e7616.
 | Relacje | zmiana ścieżki tej samej kopii, wiele identycznych hashy | zachowanie UUID i powiązań; brak nieuprawnionego scalenia |
 | Regresja | MUSIC VIDEO ANIME PHOTO WALLPAPER | dotychczasowe zachowanie |
 Wszystkie powyższe punkty są propozycją wykonawczą, nie zrealizowanymi testami.
+
+## Aktualny stan P02a (13.12.2026)
+Kod kontraktu rozpoznawania możliwości i ochrony przed przedwczesnymi wynikami jest zapisany. bookScanReady=false i scanEnabled=false. Preflight dispatchu oraz autoryzacja zgodnego skanu zostają na P02e. Decyzja o odroczeniu napraw CI jest opisana w BOOKS_SPEC §13. Następny krok P02b.

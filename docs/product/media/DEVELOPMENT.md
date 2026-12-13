@@ -145,3 +145,7 @@ Tytuły lokalne i zewnętrzne traktować jednakowo w rankingu, dostępność tyl
 04.12.2026 uzgodniono kolejność P1 → P2 → P6 → P5 → P8 → P4a. Późniejsza decyzja wycofuje P8; nie jest to już element aktywnej kolejki. Pozostałe statusy określa tabela na początku dokumentu; kolejność historyczna nie jest nowym harmonogramem.
 
 Makiety i propozycje nawigacji z poprzedniej wersji są historyczne, nie opisują aktualnego UI. Szczegóły techniczne i pełny historyczny zapis pozostają dostępne z dokumentacji lokalnej Media.
+
+
+### Bieżące zadanie BOOK (13.12.2026)
+Kontrakt P02a zapisany; następny P02b. Decyzja użytkownika z 13.12.2026: nie wstrzymywać kolejnych prac implementacyjnych z powodu błędów CI; rejestrować je i naprawić na końcu prac nad Książkami. Nie wyłączać testów, nie oznaczać niezweryfikowanego kodu jako zaliczonego, nie wdrażać na produkcję bez końcowej weryfikacji. Zabezpieczenia runtime BOOK pozostają do ukończenia P02. Zobacz [BOOKS_SPEC](BOOKS_SPEC.md) i [audyt P02](BOOKS_P02_READINESS.md).
