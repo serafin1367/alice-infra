@@ -10,6 +10,7 @@ To nadrzędne źródło wymagań, decyzji i architektury całego projektu. Dokum
 - [Alice Life — planer](product/life/PLANNER_V1_SPEC.md)
 - [Alice Media — wymagania i backlog](product/media/BACKLOG.md)
 - [Alice Media — rozwój P1–P12](product/media/DEVELOPMENT.md)
+- [Bieżące zadanie: Alice Media — Książki, zatwierdzone wymagania i plan](product/media/BOOKS_SPEC.md)
 - [Roadmapa](ROADMAP.md)
 - [Polityka CI/CD](CI_CD_POLICY.md) i [indeks zadań](ISSUES.md)
 - [Topologia usług](service-topology.md), [diagnostyka](DIAGNOSTICS.md), [wdrożenie Speech](SPEECH_DEPLOYMENT.md)
