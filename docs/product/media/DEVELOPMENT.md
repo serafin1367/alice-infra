@@ -4,7 +4,7 @@
 
 ## Bieżące zadanie — 13.12.2026
 
-**Książki (BOOK)** — zatwierdzone K1–K14, BOOK-P01 zapisany w kodzie, weryfikacja GitLab oczekuje; następnie BOOK-P02. [Specyfikacja i plan implementacji](BOOKS_SPEC.md). Identyfikatory BOOK-Pxx są niezależne od poniższych historycznych P1–P12.
+**Książki (BOOK)** — zatwierdzone K1–K14, BOOK-P01, P02a i P02b zapisane; następny P02c, CI do końcowej weryfikacji. [Specyfikacja i plan implementacji](BOOKS_SPEC.md). Identyfikatory BOOK-Pxx są niezależne od poniższych historycznych P1–P12.
 
 | ID | Stan decyzji / realizacji |
 | --- | --- |
@@ -148,4 +148,4 @@ Makiety i propozycje nawigacji z poprzedniej wersji są historyczne, nie opisuj�
 
 
 ### Bieżące zadanie BOOK (13.12.2026)
-Kontrakt P02a zapisany; następny P02b. Decyzja użytkownika z 13.12.2026: nie wstrzymywać kolejnych prac implementacyjnych z powodu błędów CI; rejestrować je i naprawić na końcu prac nad Książkami. Nie wyłączać testów, nie oznaczać niezweryfikowanego kodu jako zaliczonego, nie wdrażać na produkcję bez końcowej weryfikacji. Zabezpieczenia runtime BOOK pozostają do ukończenia P02. Zobacz [BOOKS_SPEC](BOOKS_SPEC.md) i [audyt P02](BOOKS_P02_READINESS.md).
+Kontrakt P02a i klasyfikacja P02b zapisane; następny P02c. Decyzja użytkownika z 13.12.2026: nie wstrzymywać kolejnych prac implementacyjnych z powodu błędów CI; rejestrować je i naprawić na końcu prac nad Książkami. Nie wyłączać testów, nie oznaczać niezweryfikowanego kodu jako zaliczonego, nie wdrażać na produkcję bez końcowej weryfikacji. Zabezpieczenia runtime BOOK pozostają do ukończenia P02. Zobacz [BOOKS_SPEC](BOOKS_SPEC.md) i [audyt P02](BOOKS_P02_READINESS.md).
