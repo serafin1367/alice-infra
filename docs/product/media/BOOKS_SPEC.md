@@ -1,6 +1,6 @@
 # Alice Media — Książki: bieżące zadanie, wymagania i plan
 
-> Decyzja użytkownika: 2026-12-13. **Status: BIEŻĄCE ZADANIE — wymagania zatwierdzone, implementacja do rozpoczęcia.** Prototyp zaakceptowany. Następny krok: BOOK-P01. Ten dokument stanowi źródło prawdy dla Książek; zastępuje niezdecydowane warianty z [protokołu prototypowania](BOOKS_PROTOTYPE.md). Nie oznacza wdrożenia.
+> Decyzja użytkownika: 2026-12-13. **Status: BIEŻĄCE ZADANIE — wymagania zatwierdzone, BOOK-P01 zaimplementowany w kodzie; testy/DEV niepotwierdzone.** Prototyp zaakceptowany. Następny krok techniczny: weryfikacja BOOK-P01 w GitLab, następnie BOOK-P02. Ten dokument stanowi źródło prawdy dla Książek; zastępuje niezdecydowane warianty z [protokołu prototypowania](BOOKS_PROTOTYPE.md). Nie oznacza wdrożenia.
 
 ## 1. Zatwierdzone decyzje
 
@@ -60,7 +60,7 @@ Nazwy tabel/pól to projekt do technicznej weryfikacji, nie zatwierdzone DDL.
 
 ## 4. Plan wykonawczy
 
-Identyfikatory BOOK-Pxx odrębne od historycznych Media P1–P12. P00 ukończone projektowo, P01 następne do rozpoczęcia, pozostałe planowane. Kolejność jest planem technicznym, bez deklaracji terminów.
+Identyfikatory BOOK-Pxx odrębne od historycznych Media P1–P12. P00 ukończone projektowo, P01 zaimplementowane w kodzie (testy niepotwierdzone), pozostałe planowane. Kolejność jest planem technicznym, bez deklaracji terminów.
 
 | Etap | Repozytoria | Zależności | Rezultat |
 | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ Identyfikatory BOOK-Pxx odrębne od historycznych Media P1–P12. P00 ukończone
 | BOOK-P11 | Media, Web | P10 | Zakładki, notatki, zaznaczenia i cytaty |
 | BOOK-P12 | Web, Media, Node, Infra | P01–P11 | Regresja jednostkowa, dokumentacja, przygotowanie DEV |
 
-### BOOK-P01 — Fundament (następne zadanie)
+### BOOK-P01 — Fundament (kod zapisany; weryfikacja oczekuje)
 Zinwentaryzować allowlisty kind/media_type, ograniczenia i inicjalizację schematu, zapytania plików, routing menu/źródeł/kreatora oraz kontrakt Node. Addytywne migracje zgodne z mechanizmem projektu, typ BOOK w tworzeniu/edycji/listowaniu źródeł i walidacji nakładania. Starszy Node ma zwracać czytelny błąd nieobsługiwanego typu, nie pusty udany skan. Dokumentacja API i DDL lokalnie w repo komponentu.
 **Akceptacja:** testy rejestracji BOOK i walidacji ścieżek, regresja MUSIC/VIDEO/ANIME/PHOTO/WALLPAPER, brak utraty danych.
 
@@ -127,4 +127,12 @@ Testy jednostkowe zgodnie z Unit Test Gate, raporty GitLab w alice-ci-reports, d
 **Akceptacja:** wyniki testów powiązane z commitami, brak regresji istniejących bibliotek, udokumentowane ograniczenia. Testy integracyjne/odpornościowe i formalne potwierdzenie DEV dopiero zgodnie z osobną zgodą i obowiązującą polityką; brak dowodu nie oznacza gotowości produkcyjnej.
 
 ## 5. Śledzenie
-Bieżąca kolejka: BOOK-P01 → BOOK-P02 → BOOK-P03. Kolejne etapy zgodnie z zależnościami. Aktualizować status po faktycznym wykonaniu i dowodach, nie po samym planie. Zadania wykonawcze docelowo w GitLab Issues zgodnie z [polityką CI/CD](../../CI_CD_POLICY.md); ten zapis w Infra jest bieżącym zadaniem dokumentacyjnym, nie utworzonym zgłoszeniem GitLab.
+Bieżąca kolejka: weryfikacja BOOK-P01 → BOOK-P02 → BOOK-P03. Kolejne etapy zgodnie z zależnościami. Aktualizować status po faktycznym wykonaniu i dowodach, nie po samym planie. Zadania wykonawcze docelowo w GitLab Issues zgodnie z [polityką CI/CD](../../CI_CD_POLICY.md); ten zapis w Infra jest bieżącym zadaniem dokumentacyjnym, nie utworzonym zgłoszeniem GitLab.
+
+## 6. Status wykonania BOOK-P01 — 13.12.2026
+
+- Media: [commit 24f58d1](https://github.com/serafin1367/alice-microservices-media/commit/24f58d12ecf4b1ea75225e79ce5629243dbfd610). Rejestracja i edycja źródła BOOK, istniejąca walidacja nakładania ścieżek, filtr BOOK w paginacji i duplikatach/backupach, addytywne tabele book_series, book_publication i book_publication_file. Istniejące kolumny VARCHAR przyjmują BOOK bez zmiany typu. Pozostałe tabele domenowe w P03 i później. Nie inicjalizowano danych demo. Test BookLibraryFoundationTest dodany.
+- Node: [commit 9c44136](https://github.com/serafin1367/alice-node/commit/9c4413624e8b69914c7ba97b29695c86a4b009bc), [test eafa671](https://github.com/serafin1367/alice-node/commit/eafa671aa1a1018b0e2240ef25781487f35c7adb). Autoryzowany SCAN BOOK odrzucany z ERROR przed odczytem ścieżki lub cache.
+- Web: [commit 707a3d7](https://github.com/serafin1367/alice-web/commit/707a3d78312b559ea7d707d9db4937824327b00e). Typ Książki w rzeczywistych Źródłach, etykiety, blokada skanu, testy źródłowe. Widok katalogu/kreatora nadal prototypowy.
+- Zabezpieczenie przejściowe: ręczny skan BOOK zwraca HTTP 409, harmonogram dobowy i recovery pomijają BOOK, bramka walidacji nie autoryzuje BOOK. Starszy Node nie otrzyma zlecenia z aktualnego Media. P02 zastąpi blokadę kompatybilnym kontraktem po weryfikacji wersji/zdolności Node. Nie zmieniano klasifikacji skanera istniejących typów. Zmiana typu istniejącego źródła do/z BOOK jest celowo zablokowana (ochrona przed reklasyfikacją); utworzyć osobne, nienakładające się źródło.
+- Dowody: zapis commitów na main, statyczna kontrola kodu i składni JS po pominięciu deklaracji modułów; testy Java i pełny zestaw JS nieuruchomione. Migracja PostgreSQL nie została wykonana na rzeczywistym środowisku. Nie wdrażano ani nie skanowano dysku. Sprawdzić GitLab CI, zgodnie z Unit Test Gate; dopiero potem BOOK-P02. Przy aktualizacji DEV najpierw Media, potem Node i Web. Nie uruchamiać GitHub Actions.
