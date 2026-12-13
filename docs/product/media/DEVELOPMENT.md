@@ -4,7 +4,7 @@
 
 ## Bieżące zadanie — 13.12.2026
 
-**Książki (BOOK)** — zatwierdzone K1–K14, następny etap BOOK-P01. [Specyfikacja i plan implementacji](BOOKS_SPEC.md). Identyfikatory BOOK-Pxx są niezależne od poniższych historycznych P1–P12.
+**Książki (BOOK)** — zatwierdzone K1–K14, BOOK-P01 zapisany w kodzie, weryfikacja GitLab oczekuje; następnie BOOK-P02. [Specyfikacja i plan implementacji](BOOKS_SPEC.md). Identyfikatory BOOK-Pxx są niezależne od poniższych historycznych P1–P12.
 
 | ID | Stan decyzji / realizacji |
 | --- | --- |
