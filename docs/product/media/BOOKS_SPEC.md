@@ -1,6 +1,6 @@
 # Alice Media — Książki: bieżące zadanie, wymagania i plan
 
-> Decyzja użytkownika: 2026-12-13. **Status: BIEŻĄCE ZADANIE — wymagania zatwierdzone, BOOK-P01 zaimplementowany w kodzie; testy/DEV niepotwierdzone.** Prototyp zaakceptowany. Następny krok techniczny: weryfikacja BOOK-P01 w GitLab, następnie BOOK-P02. Ten dokument stanowi źródło prawdy dla Książek; zastępuje niezdecydowane warianty z [protokołu prototypowania](BOOKS_PROTOTYPE.md). Nie oznacza wdrożenia.
+> Decyzja użytkownika: 2026-12-13. **Status: BIEŻĄCE ZADANIE — wymagania zatwierdzone, BOOK-P01 zaimplementowany w kodzie, bramka CI niezaliczona; BOOK-P02 wstrzymany.** Prototyp zaakceptowany. Bieżące zadanie: diagnostyka i naprawa CI przed BOOK-P02. Ten dokument stanowi źródło prawdy dla Książek; zastępuje niezdecydowane warianty z [protokołu prototypowania](BOOKS_PROTOTYPE.md). Nie oznacza wdrożenia.
 
 ## 1. Zatwierdzone decyzje
 
@@ -127,7 +127,7 @@ Testy jednostkowe zgodnie z Unit Test Gate, raporty GitLab w alice-ci-reports, d
 **Akceptacja:** wyniki testów powiązane z commitami, brak regresji istniejących bibliotek, udokumentowane ograniczenia. Testy integracyjne/odpornościowe i formalne potwierdzenie DEV dopiero zgodnie z osobną zgodą i obowiązującą polityką; brak dowodu nie oznacza gotowości produkcyjnej.
 
 ## 5. Śledzenie
-Bieżąca kolejka: weryfikacja BOOK-P01 → BOOK-P02 → BOOK-P03. Kolejne etapy zgodnie z zależnościami. Aktualizować status po faktycznym wykonaniu i dowodach, nie po samym planie. Zadania wykonawcze docelowo w GitLab Issues zgodnie z [polityką CI/CD](../../CI_CD_POLICY.md); ten zapis w Infra jest bieżącym zadaniem dokumentacyjnym, nie utworzonym zgłoszeniem GitLab.
+Bieżąca kolejka: naprawa i ponowna weryfikacja CI BOOK-P01 → BOOK-P02 → BOOK-P03. Kolejne etapy zgodnie z zależnościami. Aktualizować status po faktycznym wykonaniu i dowodach, nie po samym planie. Zadania wykonawcze docelowo w GitLab Issues zgodnie z [polityką CI/CD](../../CI_CD_POLICY.md); ten zapis w Infra jest bieżącym zadaniem dokumentacyjnym, nie utworzonym zgłoszeniem GitLab.
 
 ## 6. Status wykonania BOOK-P01 — 13.12.2026
 
@@ -136,3 +136,18 @@ Bieżąca kolejka: weryfikacja BOOK-P01 → BOOK-P02 → BOOK-P03. Kolejne etapy
 - Web: [commit 707a3d7](https://github.com/serafin1367/alice-web/commit/707a3d78312b559ea7d707d9db4937824327b00e). Typ Książki w rzeczywistych Źródłach, etykiety, blokada skanu, testy źródłowe. Widok katalogu/kreatora nadal prototypowy.
 - Zabezpieczenie przejściowe: ręczny skan BOOK zwraca HTTP 409, harmonogram dobowy i recovery pomijają BOOK, bramka walidacji nie autoryzuje BOOK. Starszy Node nie otrzyma zlecenia z aktualnego Media. P02 zastąpi blokadę kompatybilnym kontraktem po weryfikacji wersji/zdolności Node. Nie zmieniano klasifikacji skanera istniejących typów. Zmiana typu istniejącego źródła do/z BOOK jest celowo zablokowana (ochrona przed reklasyfikacją); utworzyć osobne, nienakładające się źródło.
 - Dowody: zapis commitów na main, statyczna kontrola kodu i składni JS po pominięciu deklaracji modułów; testy Java i pełny zestaw JS nieuruchomione. Migracja PostgreSQL nie została wykonana na rzeczywistym środowisku. Nie wdrażano ani nie skanowano dysku. Sprawdzić GitLab CI, zgodnie z Unit Test Gate; dopiero potem BOOK-P02. Przy aktualizacji DEV najpierw Media, potem Node i Web. Nie uruchamiać GitHub Actions.
+
+## 7. Bramka CI BOOK-P01 — weryfikacja 13.12.2026
+
+Źródło: [alice-ci-reports/index.json](https://github.com/serafin1367/alice-ci-reports/blob/e4a29e353a984c4749340a707f89b2ecf5cea387/index.json), wygenerowany 2026-12-13 12:46:04 UTC (13:46 CET). Raporty dotyczą dokładnie commitów P01. Statusy:
+
+| Komponent | SHA | Pipeline GitLab | Testy jednostkowe | Wynik |
+| --- | --- | --- | --- | --- |
+| Media | 24f58d12ecf4b1ea75225e79ce5629243dbfd610 | [1445](http://gitlab.mbb.net.pl/alice/microservices/media/-/pipelines/1445) | 250/253 zaliczonych, 3 nieudane | failed, verify [4320](http://gitlab.mbb.net.pl/alice/microservices/media/-/jobs/4320) |
+| Web | 707a3d78312b559ea7d707d9db4937824327b00e | [1442](http://gitlab.mbb.net.pl/alice/alice-web/-/pipelines/1442) | 247/263 zaliczonych, 16 nieudanych | failed: [test 4307](http://gitlab.mbb.net.pl/alice/alice-web/-/jobs/4307), [navigation-unit 4309](http://gitlab.mbb.net.pl/alice/alice-web/-/jobs/4309), [navigation-browser 4312](http://gitlab.mbb.net.pl/alice/alice-web/-/jobs/4312) |
+| Node | eafa671aa1a1018b0e2240ef25781487f35c7adb | [1443](http://gitlab.mbb.net.pl/alice/node/-/pipelines/1443) | 99/99 zaliczonych | failed: [bundle-ffmpeg 4318](http://gitlab.mbb.net.pl/alice/node/-/jobs/4318) |
+| Infra | 43fcf99266fe1c1d376705d888a1371eb0d0f755 | [1444](http://gitlab.mbb.net.pl/alice/infra/-/pipelines/1444) | brak metryk (N/A) | success |
+
+Wcześniejsze pipeline'y Web 1440, Media 1436 i Node 1432 (sprzed P01) także mają status failed. Nie dowodzi to identyczności przyczyn ani braku regresji P01. W opublikowanych raportach failures.json brak nazw nieudanych testów, stack trace i pełnych logów. Nie można przypisać błędów do konkretnych zmian na podstawie samych liczników. Nie uzyskano dostępu do prywatnych logów GitLab.
+
+**Bieżące zadanie BOOK-P01-CI:** pozyskać raporty JUnit/Surefire i logi wskazanych jobów; rozdzielić awarie testów od infrastruktury i pakowania; naprawić potwierdzone przyczyny w odpowiednich repozytoriach, bez omijania testów. Ponownie zweryfikować raporty GitLab zgodne z nowymi commitami. BOOK-P02 pozostaje wstrzymany zgodnie z bramką opisaną w sekcji 6. Nie odblokowano SCAN BOOK, nie zmieniono kodu ani danych podczas weryfikacji. Nie wykonywać deploy produkcyjnego.
