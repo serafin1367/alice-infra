@@ -161,3 +161,11 @@ Raport CI wygenerowany 12:54:23 UTC nadal pokazuje pipeline'y 1442/1443/1445 jak
 - Node: [0ce10dc](https://github.com/serafin1367/alice-node/commit/0ce10dc0a35b0e2aa569454b74b038db6bc161aa). Weryfikacja API upstream: tag autobuild-2026-11-18-12-39 zwraca HTTP 404. Przypięto dostępne w momencie sprawdzenia [wydanie autobuild-2026-12-13-12-49](https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-13-12-49), FFmpeg n8.1.4-18-g22b33bc196, statyczne warianty LGPL x86-64 Windows/Linux, SHA-256 z metadanych assetów. Zaktualizowano klucz cache i dokumentację. Nie pobierano binariów ani nie potwierdzono ich wykonania; CI nadal ma weryfikować pełne SHA-256 i pakowanie. Nie ma pewności, że 404 była jedyną przyczyną joba 4318.
 - Media: brak szczegółowego raportu Surefire/job 4320; nie ustalono tożsamości 3 nieudanych testów. Nie dokonano spekulacyjnej zmiany kodu ani testów.
 - Następne czynności: sprawdzić nowe raporty GitLab dla powyższych commitów, pozyskać szczegółowe wyniki Media i pozostałe błędy Web. BOOK-P02 i aktywacja skanowania nadal wstrzymane do weryfikacji bramki P01. Nie wdrażano środowisk.
+
+## 9. BOOK-P01-CI — naprawy po otrzymaniu logów 13.12.2026
+
+Szczegóły wykonania i następne wpisy dzienne: [changelog_2026_12_13.log](../../../changelog_2026_12_13.log).
+
+- Media: [65ddb3e](https://github.com/serafin1367/alice-microservices-media/commit/65ddb3e1e572399099f7da0b317fd8c39eecbb69). Log joba 4320 wykazuje NPE w videoExists i dwa niedopasowane mocki przeciążenia JdbcTemplate.queryForObject. Poprawiono null safety, testy 404 i jawne dopasowanie pustych varargs bez zmiany zapytań SQL. Testy BOOK-P01 w dostarczonym logu: 5/5 PASS.
+- Node: [27493aa](https://github.com/serafin1367/alice-node/commit/27493aa8bcbec06c804d6eef0a0e58a62eae8073). Log pipeline'u 1448 potwierdza poprawne zbudowanie obu paczek FFmpeg; pozostały błąd HTTP 301 przy publikacji. Job otrzymuje kanoniczny HTTPS API i odrzuca błędny schemat przed budowaniem. Zmienne GitLab wyższego priorytetu mogą wymagać korekty.
+- Weryfikacja po zmianach wciąż oczekuje; P02 pozostaje zablokowany. Nie przeprowadzano wdrożenia.

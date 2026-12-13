@@ -1,0 +1,19 @@
+2026-12-13 | ALICE MEDIA / BOOK-P01-CI
+============================================================
+P00: zaakceptowany prototyp i K1-K14. Specyfikacja: docs/product/media/BOOKS_SPEC.md.
+P01: kod fundamentu BOOK na main (Media 24f58d1, Node 9c44136/eafa671, Web 707a3d7). Rejestracja źródeł, addytywny schemat PostgreSQL, bezpieczna blokada skanu do P02.
+CI (pierwszy przebieg): Media 250/253, Web 247/263, Node 99/99, bundle-ffmpeg failed. Infra success.
+Poprawki wcześniejsze: Web ff4c81a (kontekst Docker i definicje nawigacji), Node 0ce10dc (przypięte FFmpeg 8.1.4, SHA-256 z metadanych wydania).
+
+2026-12-13 | BOOK-P01-CI | diagnostyka logów dostarczonych przez użytkownika
+Media pipeline 1445 / job 4320 / commit 24f58d1: 253 testy, 3 failures; BookLibraryFoundationTest 5/5 PASS.
+- AnimeWatchServiceTest.fileCuesRejectNonVideoOrMissingFile: NPE przy unboxingu null z mocka JDBC.
+- MediaDuplicatesTest.backupsRequireCopiesOnDifferentNodesAndAreReadOnly oraz duplicateGroupsAreReadOnlyAndPaginationIsClamped: stubbing przeciążenia queryForObject bez varargs, podczas gdy implementacja przekazuje pustą tablicę Object[].
+Media 65ddb3e1e572399099f7da0b317fd8c39eecbb69: null-safe videoExists; testy jawnego count=0/null, brak odczytu/zapisu cue dla nieistniejącego wideo; mocki licznika grup dopasowują pustą tablicę. Zachowana logika SQL i wszystkie asercje.
+
+Node pipeline 1448 / commit 0ce10dc: log 13:05 UTC potwierdza pobranie, sprawdzenie i utworzenie paczek Windows 132M i Linux 140M. Publikacja pierwszej części: HTTP 301 na kanoniczny HTTPS API.
+Node 27493aa8bcbec06c804d6eef0a0e58a62eae8073: domyślny ALICE_GITLAB_PACKAGES_API_URL=https://gitlab.mbb.net.pl/api/v4 w job bundle-ffmpeg, weryfikacja HTTPS przed budowaniem. Bez automatycznego przekazywania tokenu na przekierowany URL, bez wyłączenia TLS, bez zmiany SHA-256 i mechanizmu publikacji części 8 MiB.
+UWAGA: zmienna projektu/grupy/pipeline może nadpisać domyślną wartość YAML; jeśli istnieje stary HTTP, zmienić ją lub usunąć w GitLab Settings > CI/CD > Variables.
+
+Weryfikacja: poprawki zapisane na main; nie uruchamiano lokalnego Maven ani rzeczywistej publikacji GitLab; wyniki nowych pipeline'ów niepotwierdzone. Ostatni dostępny indeks 13:02:47 UTC wskazywał Web 1449 pending, Node 1448 pending (nowszy log użytkownika potwierdza błąd 301). Nie wdrażano środowisk.
+BIEŻĄCE: potwierdzić GitLab CI dla Media 65ddb3e, Node 27493aa i Web ff4c81a. BOOK-P02 wstrzymany do weryfikacji bramki P01; skanowanie nadal zablokowane.
