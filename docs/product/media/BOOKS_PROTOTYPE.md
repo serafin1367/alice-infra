@@ -1,6 +1,6 @@
 # Alice Media — Książki (prototyp, 2026-12-13)
 
-Status: prototyp interfejsu; wymagania techniczne poniżej są propozycją do zatwierdzenia, nie implementacją backendu.
+Status: **prototyp zaakceptowany 13.12.2026**. Aktualne zatwierdzone decyzje K1–K14, bieżące zadanie i plan wykonawczy: [BOOKS_SPEC.md](BOOKS_SPEC.md). Poniższe warianty zachowano historycznie; w razie rozbieżności obowiązuje nowa specyfikacja, w szczególności brak konwersji, OCR i globalnego wyszukiwania treści. Prototyp nie jest implementacją backendu.
 
 ## Dostęp
 Alice Web: Media → Książki (prototyp), lub Narzędzia → Kreator metadanych → Książki.
