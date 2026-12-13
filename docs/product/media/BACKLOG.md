@@ -4,7 +4,7 @@ Status: wymagania zaakceptowane w rozmowie; nie oznacza implementacji. Zakres: j
 
 ## Bieżące zadanie — 13.12.2026
 
-**Alice Media — Książki (BOOK)** — prototyp i decyzje K1–K14 zatwierdzone przez użytkownika. BOOK-P01, P02a–e i dodatkowe zabezpieczenia zapisane; P02f przygotowanie akceptacji zakończone; P03a model i API zapisane; P03b katalog i szczegóły zapisane; P04a zapis i zatwierdzanie API zapisane; **bieżące BOOK-P04b** (Kreator metadanych w Web), następnie P04c (rozdzielanie i łączenie powiązań); runtime BOOK wyłączony, akceptacja oczekuje. Naprawy CI odłożone na końcową weryfikację zgodnie z decyzją użytkownika. [Zatwierdzona specyfikacja i szczegółowy plan](BOOKS_SPEC.md). Pozostałe historyczne zadania zachowują swoje statusy.
+**Alice Media — Książki (BOOK)** — prototyp i decyzje K1–K14 zatwierdzone przez użytkownika. BOOK-P01, P02a–e i dodatkowe zabezpieczenia zapisane; P02f przygotowanie akceptacji zakończone; P03a model i API zapisane; P03b katalog i szczegóły zapisane; P04a zapis i zatwierdzanie API zapisane; P04b Kreator Web zapisany; **bieżące BOOK-P04c** (rozdzielanie i łączenie powiązań, hierarchia kategorii); runtime BOOK wyłączony, akceptacja oczekuje. Naprawy CI odłożone na końcową weryfikację zgodnie z decyzją użytkownika. [Zatwierdzona specyfikacja i szczegółowy plan](BOOKS_SPEC.md). Pozostałe historyczne zadania zachowują swoje statusy.
 
 ## Priorytety i zależności
 - **P1 (najbliższe prace):** spójne indeksowanie SHA-256, źródła offline, skan co 24 h, pełna paginacja muzyki, kolejka i losowanie całej biblioteki.
