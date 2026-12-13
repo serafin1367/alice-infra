@@ -2,6 +2,10 @@
 
 > Centralny rejestr wymagań i decyzji, 2026-12-11. Identyfikatory odnoszą się do listy pomysłów z 03–04.12, nie do P1–P4 pierwotnego [backlogu](BACKLOG.md). Wymagania nie są potwierdzeniem wdrożenia. Szczegóły historyczne, API, migracje i commity: [dokumentacja techniczna Media](https://github.com/serafin1367/alice-microservices-media/blob/main/docs/ALICE_MEDIA_DEVELOPMENT_IDEAS.md).
 
+## Bieżące zadanie — 13.12.2026
+
+**Książki (BOOK)** — zatwierdzone K1–K14, następny etap BOOK-P01. [Specyfikacja i plan implementacji](BOOKS_SPEC.md). Identyfikatory BOOK-Pxx są niezależne od poniższych historycznych P1–P12.
+
 | ID | Stan decyzji / realizacji |
 | --- | --- |
 | P1 | Zatwierdzone; kod etapów 1–4 odnotowany, testy niepotwierdzone |
