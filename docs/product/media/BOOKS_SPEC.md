@@ -1,0 +1,130 @@
+# Alice Media — Książki: bieżące zadanie, wymagania i plan
+
+> Decyzja użytkownika: 2026-12-13. **Status: BIEŻĄCE ZADANIE — wymagania zatwierdzone, implementacja do rozpoczęcia.** Prototyp zaakceptowany. Następny krok: BOOK-P01. Ten dokument stanowi źródło prawdy dla Książek; zastępuje niezdecydowane warianty z [protokołu prototypowania](BOOKS_PROTOTYPE.md). Nie oznacza wdrożenia.
+
+## 1. Zatwierdzone decyzje
+
+| ID | Decyzja |
+| --- | --- |
+| K1 | Automatyczne rozpoznawanie na podstawie katalogu, nazw i metadanych, z możliwością ręcznej korekty. |
+| K2 | Różne wydania i tomy: osobne publikacje połączone w serię wydawniczą. |
+| K3 | Jedna publikacja z wieloma powiązanymi formatami, po potwierdzeniu zgodności. |
+| K4 | Import kategorii z katalogów, z możliwością edycji i przypisania wielu kategorii. |
+| K5 | Indeksowanie zawartości ZIP, RAR i 7z bez trwałego rozpakowania, z możliwością ręcznego wypakowania. |
+| K6 | Metadane lokalne, zewnętrzni dostawcy oraz wspomaganie przez Alice AI. |
+| K7 | Automatyczne sugestie, zatwierdzanie przez Kreator metadanych. |
+| K8 | PostgreSQL oraz opcjonalny eksport pliku book.json i okładki przez Node. |
+| K9 | Zachowanie istniejącej struktury i wirtualna organizacja. |
+| K10 | Czytniki PDF, EPUB i TXT; pozostałe formaty tylko do pobrania. |
+| K11 | Audiobooki na razie poza zakresem. |
+| K12 | Postęp czytania, zakładki, notatki oraz zaznaczanie fragmentów i cytatów. |
+| K13 | Wyszukiwanie książek wyłącznie po nazwach i metadanych. |
+| K14 | Indeksowanie materiałów dodatkowych i przypisywanie ich do publikacji według roli. |
+
+Zaakceptowany prototyp: Media → Książki → Biblioteka, Kategorie, Autorzy, Ulubione; kafelki/lista, filtry, szczegóły (okładka, opis, dane bibliograficzne, seria, pliki), kreator metadanych, czytnik, status czytania i Kontynuuj czytanie. Wspólne źródła, Node, SHA-256/cache, duplikaty, backupy, kwarantanna i diagnostyka Media. Bez nowego mikroserwisu.
+
+K10 i K13 zastępują wcześniejsze propozycje konwersji, OCR, globalnego wyszukiwania pełnotekstowego, embeddingów i RAG. Wyszukiwanie wewnątrz otwartego dokumentu jest funkcją czytnika, nie indeksowaniem biblioteki. AI wspomaga metadane; nie analizuje automatycznie całej treści. Poza zakresem także automatyczna reorganizacja, audiobooki, TTS, rekomendacje i automatyczne kasowanie/scalanie duplikatów.
+
+## 2. Architektura
+
+| Komponent | Odpowiedzialność |
+| --- | --- |
+| alice-web | Produkcyjne widoki, kreator, czytniki, eksport i akcje plikowe przez API. |
+| alice-microservices-media | Typ BOOK, wspólny indeks, katalog publikacji, metadane, integracje dostawców/LLM, postęp i adnotacje, bezpieczny odczyt. |
+| alice-node | Skan, SHA-256/cache, odczyt metadanych, indeksowanie archiwów, ręczne wypakowanie, eksport. |
+| alice-microservices-node-manager | Istniejący kontrakt komunikacji i dostępności; zmiany tylko jeśli potrzebne. |
+| alice-microservices-llm | Istniejąca usługa sugestii AI. |
+| alice-infra | Wymagania, kolejność, kryteria akceptacji, konfiguracja przekrojowa. |
+
+Wykorzystać media_library, media_file, RabbitMQ SCAN i istniejące mechanizmy READ, kwarantanny i źródeł offline. Przed zmianami potwierdzić rzeczywiste API, ograniczenia schematu, listy dopuszczalnych typów, konfigurację i kompatybilność. Nie powielać indeksu fizycznych plików.
+
+### Proponowany model domeny
+Nazwy tabel/pól to projekt do technicznej weryfikacji, nie zatwierdzone DDL.
+- book_publication: tytuł, podtytuł, język, ISBN, wydawca, rok, oznaczenie wydania/tomu, seria, opis, okładka, status metadanych, wersja rekordu.
+- book_series: powiązania i kolejność tomów; różne wydania/tomy mają własne identyfikatory.
+- book_author / book_publication_author, book_category / book_publication_category: wiele-do-wielu, hierarchia kategorii, pochodzenie import/ręczne.
+- book_publication_file: relacja do media_file; role PRIMARY, COVER, DESCRIPTION, ATTACHMENT, ARCHIVE (przykładowe); wiele formatów i kopii. Nie tworzyć osobnej tożsamości fizycznego pliku.
+- book_archive_entry: kontener media_file, wersja hasha archiwum, ścieżka wpisu i parametry; wpis nie jest fizycznym plikiem i nie ma fikcyjnego SHA-256. Po wypakowaniu zwykły indeks.
+- book_metadata_candidate: niezatwierdzone sugestie, pochodzenie, dowody, identyfikator dostawcy i status kolejki. Zatwierdzone pola odseparowane od sugestii.
+- book_reading_state: publikacja, plik i wersja treści, format, pozycja logiczna, status, ostatnia aktualizacja.
+- book_annotation: zakładka/notatka/zaznaczenie/cytat, publikacja, plik i wersja, zakres tekstu/położenia. PDF strona i znormalizowane położenie/zakres; EPUB pozycja logiczna (np. CFI); TXT offset z ustalonym kodowaniem. Przy zmianie treści zachować adnotację i oznaczyć do weryfikacji, nie przenosić automatycznie do innego wydania.
+
+## 3. Reguły przekrojowe
+- Skan read-only względem oryginalnych plików; wyjątki: istniejący cache hashy i jawne operacje wypakowania, eksportu, kwarantanny. Pełny SHA-256 nowych/zmienionych plików; istniejący cache size/mtime. Brak Node/niepełny skan nie usuwa katalogu i metadanych.
+- Odróżniać identyczność bajtów (duplikaty na tym samym Node, backupy na różnych) od zgodności publikacji (decyzja kreatora). Sama nazwa ani podobny tytuł nie dowodzą zgodności. Nie scalać wydań/tomów bez potwierdzenia.
+- Walidacja ścieżek w Media i Node, istniejące allowed-paths/media.roots, zakaz nakładania źródeł. Nie uruchamiać skryptów, makr i EXE; nie renderować aktywnej zawartości nieobsługiwanych formatów.
+- Archiwa: enumeracja bez trwałego rozpakowania, limity liczby wpisów, wielkości, czasu i zasobów; blokować traversal, ścieżki bezwzględne, niebezpieczne linki i kolizje. Archiwa zaszyfrowane/uszkodzone lub przekraczające limity oznaczyć czytelnie. Wypakowanie wyłącznie ręczne do dozwolonego katalogu, bez nadpisywania, z raportem i sprzątaniem plików tymczasowych. Dokładne limity i obsługa haseł do projektu technicznego.
+- Eksport book.json i okładki tylko po zleceniu; wersjonowanie formatu, podgląd celu, kontrola kolizji, zapis atomowy. W katalogu wielu książek nie nadpisywać wspólnego book.json; wariant izolowanej lokalizacji do technicznego ustalenia. Import sidecar niezatwierdzony.
+- Zewnętrzni dostawcy (propozycja Google Books i Open Library) po weryfikacji aktualnego API, warunków i limitów. Wysyłać tylko niezbędne dane bibliograficzne, bez ścieżek, całych książek i prywatnych notatek. AI i dostawcy są źródłami sugestii, nie automatycznych zapisów; brak danych nie uzasadnia wymyślania metadanych. Sekrety poza Git i frontendem.
+- PDF/EPUB bez wykonywania aktywnej treści w kontekście Alice, zewnętrzne zasoby EPUB domyślnie blokowane, TXT jako tekst. Pozostałe formaty pobierane jako attachment, bez konwersji. Odczyt przez identyfikator pliku, właściwe MIME i HTTP Range dla PDF, z zachowaniem istniejącej polityki bezpieczeństwa.
+
+## 4. Plan wykonawczy
+
+Identyfikatory BOOK-Pxx odrębne od historycznych Media P1–P12. P00 ukończone projektowo, P01 następne do rozpoczęcia, pozostałe planowane. Kolejność jest planem technicznym, bez deklaracji terminów.
+
+| Etap | Repozytoria | Zależności | Rezultat |
+| --- | --- | --- | --- |
+| BOOK-P00 | Web, Infra | — | Zaakceptowany prototyp i K1–K14 |
+| BOOK-P01 | Media, Node, Web | P00 | Audyt kontraktów, migracje, rejestracja BOOK |
+| BOOK-P02 | Node, Media | P01 | Skanowanie, rzeczywiste hashe, cache i źródła |
+| BOOK-P03 | Media, Web | P02 | Katalog publikacji, serie, autorzy, kategorie, szczegóły |
+| BOOK-P04 | Media, Web, Node | P03 | Lokalny kreator, ręczna korekta i zatwierdzenie |
+| BOOK-P05 | Media, Web, LLM | P04 | Zewnętrzni dostawcy i sugestie AI |
+| BOOK-P06 | Node, Media, Web | P02, P03 | Indeks archiwów, ręczne wypakowanie |
+| BOOK-P07 | Media, Web, Node | P03 | Wspólne narzędzia, eksport i bezpieczny odczyt |
+| BOOK-P08 | Media, Web, Node | P07 | PDF i pobieranie plików |
+| BOOK-P09 | Media, Web | P08 | EPUB i TXT |
+| BOOK-P10 | Media, Web | P08; P09 dla EPUB/TXT | Postęp i Kontynuuj czytanie |
+| BOOK-P11 | Media, Web | P10 | Zakładki, notatki, zaznaczenia i cytaty |
+| BOOK-P12 | Web, Media, Node, Infra | P01–P11 | Regresja jednostkowa, dokumentacja, przygotowanie DEV |
+
+### BOOK-P01 — Fundament (następne zadanie)
+Zinwentaryzować allowlisty kind/media_type, ograniczenia i inicjalizację schematu, zapytania plików, routing menu/źródeł/kreatora oraz kontrakt Node. Addytywne migracje zgodne z mechanizmem projektu, typ BOOK w tworzeniu/edycji/listowaniu źródeł i walidacji nakładania. Starszy Node ma zwracać czytelny błąd nieobsługiwanego typu, nie pusty udany skan. Dokumentacja API i DDL lokalnie w repo komponentu.
+**Akceptacja:** testy rejestracji BOOK i walidacji ścieżek, regresja MUSIC/VIDEO/ANIME/PHOTO/WALLPAPER, brak utraty danych.
+
+### BOOK-P02 — Skanowanie
+Rozszerzyć istniejący skaner o PDF, EPUB, TXT i kandydatów MOBI/AZW/AZW3/DJVU/DJVU2/DOC/DOCX/RTF/HTML, ZIP/RAR/7z oraz pliki towarzyszące. Nie tworzyć książki z każdego JPG/HTML; klasyfikacja ról. Użyć istniejących zdarzeń SCAN/BATCH/PROGRESS/DONE/ERROR i skanów ręcznych/dobowych, wznowień i anulowania. Odczyt lokalnych metadanych; awaria parsera nie gubi indeksu fizycznego. 
+**Akceptacja:** zagnieżdżone katalogi, polskie znaki, pełne hashe, cache, zmiana treści, brak Node i skan niepełny. Administrator wskazuje dozwolone źródło; nie skanować samowolnie całego dysku.
+
+### BOOK-P03 — Katalog i szczegóły
+Model publikacji, relacje plików, serie, kategorie/autorzy, ulubione; automatyczne kandydaty jawnie niezatwierdzone. API paginacji, filtry źródła, hosta, kategorii, autora, formatu, statusu; wyszukiwanie nazw/metadanych. Produkcyjne menu, kafelki/lista, szczegóły z opisem/okładką, serią, ścieżką, rozmiarem, hashem, dostępnością i rolami plików. Bez importowania danych demonstracyjnych.
+**Akceptacja:** potwierdzone PDF/EPUB w jednej publikacji; różne tomy/wydania osobno; wiele kategorii, poprawne filtry/paginacja, widok offline.
+
+### BOOK-P04 — Kreator lokalny
+Kolejka kandydatów, sugestie z nazw i lokalnych metadanych, porównanie pól, ręczna korekta, rozdzielanie i łączenie powiązań po potwierdzeniu, edycja ról plików, okładki i opisu. Zapis transakcyjny, kontrola współbieżności, zatwierdzonych danych nie nadpisuje skan.
+**Akceptacja:** brak automatycznego zatwierdzania, oznaczone konflikty ISBN/tomów, operacje nie zmieniają fizycznych plików i nie gubią adnotacji.
+
+### BOOK-P05 — Dostawcy i AI
+Adaptery dostawców po weryfikacji API/licencji; ISBN lub tytuł/autor; kandydaci z pochodzeniem pól, cache, timeout, limity. Alice LLM do normalizacji i propozycji bibliograficznych, bez wysyłania treści całej książki. Zawsze zatwierdzanie w kreatorze.
+**Akceptacja:** testy z mockami dopasowania, konfliktu, limitów/awarii, cache; ręczne metadane zachowane.
+
+### BOOK-P06 — Archiwa
+Enumeracja ZIP/RAR/7z, lista wpisów i statusów, ponowny indeks po zmianie hasha archiwum; ręczne wypakowanie wybranych wpisów z podglądem ścieżek i raportem, następnie zwykły skan. Czytanie bezpośrednio z archiwum nie jest wymagane.
+**Akceptacja:** testy poprawnych/uszkodzonych/zaszyfrowanych archiwów, traversal i limitów, brak nadpisania, brak automatycznego wypakowania, unieważnienie starych wpisów.
+
+### BOOK-P07 — Wspólne narzędzia, eksport i odczyt
+BOOK w duplikatach, backupach, kwarantannie, historii usunięć i dashboardzie; zachować logiczne metadane, notatki i postęp po utracie kopii. Eksport book.json/okładki z kontrolą kolizji. Odczyt/pobieranie przez istniejący Node i Media z właściwym MIME/Content-Disposition i obsługą offline.
+**Akceptacja:** duplikaty lokalne/backupy między Node, kwarantanna i przywracanie, brak ostatniej kopii, kolizja eksportu, bezpieczeństwo odczytu.
+
+### BOOK-P08 — PDF
+Dedykowana podstrona czytnika; proponowane lokalnie dostarczone PDF.js (wersja/licencja do weryfikacji). Nawigacja, miniatury, spis treści gdy obecny, wyszukiwanie w otwartym dokumencie, zoom/dopasowanie, pełny ekran, wybór pliku i powrót. HTTP Range, błędy offline/uszkodzenia/hasła. Pozostałe formaty do pobrania bez konwersji.
+**Akceptacja:** testy Range, MIME, identyfikatora, błędów i nawigacji; izolacja aktywnej treści.
+
+### BOOK-P09 — EPUB i TXT
+EPUB: izolowany renderer, spis treści, nawigacja, rozmiar tekstu, motyw, stabilna lokalizacja logiczna. TXT: bezpieczne wyświetlanie tekstu, kodowanie UTF-8/BOM i możliwość wyboru kodowania przy błędach, nawigacja i wyszukiwanie w otwartym pliku.
+**Akceptacja:** zmiana rozmiaru okna i czcionki nie gubi pozycji EPUB, aktywna zawartość izolowana, polskie znaki i błędne kodowanie TXT.
+
+### BOOK-P10 — Postęp
+Postęp per publikacja/plik i wersja treści w PostgreSQL, zapis przy zmianie pozycji z ograniczeniem częstotliwości, wznowienie na innym urządzeniu, Kontynuuj czytanie, status ręczny. Obsłużyć nieaktualną pozycję i konflikt równoległych zapisów.
+**Akceptacja:** wznowienie tej samej wersji, niezależny postęp różnych tomów, brak utraty przy offline i zmienionym pliku.
+
+### BOOK-P11 — Adnotacje
+CRUD zakładek, notatek, zaznaczeń i cytatów dla PDF/EPUB/TXT; przejście do miejsca, identyfikacja wersji pliku, zachowanie danych po zmianie formatu/treści, usunięcie tylko na decyzję użytkownika.
+**Akceptacja:** testy zapisu, edycji, usunięcia, stabilności pozycji po zmianie widoku i oznaczenia nieaktualnych adnotacji.
+
+### BOOK-P12 — Domknięcie
+Testy jednostkowe zgodnie z Unit Test Gate, raporty GitLab w alice-ci-reports, dokumentacja techniczna w repozytoriach komponentów, instrukcja aktualizacji DEV i cofnięcia wersji bez utraty danych. Sprawdzić kompatybilność kolejności aktualizacji Media/Node/Web; nie wdrażać automatycznie na produkcji.
+**Akceptacja:** wyniki testów powiązane z commitami, brak regresji istniejących bibliotek, udokumentowane ograniczenia. Testy integracyjne/odpornościowe i formalne potwierdzenie DEV dopiero zgodnie z osobną zgodą i obowiązującą polityką; brak dowodu nie oznacza gotowości produkcyjnej.
+
+## 5. Śledzenie
+Bieżąca kolejka: BOOK-P01 → BOOK-P02 → BOOK-P03. Kolejne etapy zgodnie z zależnościami. Aktualizować status po faktycznym wykonaniu i dowodach, nie po samym planie. Zadania wykonawcze docelowo w GitLab Issues zgodnie z [polityką CI/CD](../../CI_CD_POLICY.md); ten zapis w Infra jest bieżącym zadaniem dokumentacyjnym, nie utworzonym zgłoszeniem GitLab.
