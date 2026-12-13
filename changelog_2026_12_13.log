@@ -17,3 +17,15 @@ UWAGA: zmienna projektu/grupy/pipeline może nadpisać domyślną wartość YAML
 
 Weryfikacja: poprawki zapisane na main; nie uruchamiano lokalnego Maven ani rzeczywistej publikacji GitLab; wyniki nowych pipeline'ów niepotwierdzone. Ostatni dostępny indeks 13:02:47 UTC wskazywał Web 1449 pending, Node 1448 pending (nowszy log użytkownika potwierdza błąd 301). Nie wdrażano środowisk.
 BIEŻĄCE: potwierdzić GitLab CI dla Media 65ddb3e, Node 27493aa i Web ff4c81a. BOOK-P02 wstrzymany do weryfikacji bramki P01; skanowanie nadal zablokowane.
+
+2026-12-13 | BOOK-P01-CI | kontrola 15:19 CET
+============================================================
+Raport alice-ci-reports z 14:16:35 UTC (15:16 CET):
+- Media pipeline 1452 / 65ddb3e: SUCCESS, 254/254 testów. Trzy poprzednie błędy usunięte.
+- Node pipeline 1451 / 27493aa: SUCCESS, 99/99 testów, pipeline pakowania/publikacji zakończony sukcesem. Poprawka HTTPS potwierdzona na poziomie pipeline.
+- Infra pipeline 1450 / f583023: SUCCESS.
+- Web pipeline 1449 / ff4c81a: FAILED, 248/264 testów (16 failures); job 4335 test, 4336 navigation-unit, 4337 navigation-browser. Brak szczegółów JUnit/trace w publicznym repo raportów. Nie publikowano prywatnych danych testowych.
+Web: wykonano odtworzenie wybranych istniejących asercji źródłowych w izolowanym JS z podstawionymi odczytami plików repozytorium (nie jest to pełne node --test ani Playwright). Potwierdzone niespójności: 21 modułów po dodaniu Diagnostyki vs 20 w testach; brak aktualnego modułu na liście testów przeglądarkowych; przestarzałe asercje wersji cache assetów; brak uwzględnienia guard backgroundEnabled przy zdarzeniu ended; test kompletności anime odwołuje się do kodu przeniesionego do anime-completeness.js.
+Web 17e7616603fa7220f9ae7ad5af32cd64e8909b17: zaktualizowano pięć plików testowych. Dodano Diagnostykę do jawnych oczekiwanych tras i matrycy browser, 21 modułów i kontrola count względem listy; zachowano asercje aktualnej logiki playera, delegacji anime i wersjonowania assetów (minimalna data, nie stary literal). Kod produkcyjny niezmieniony. Testy nie wyłączone.
+Kontrola po zmianach: 23/23 asercje źródłowe w media-management-regression, media-player-dock, books-foundation; 15/15 dostępnych asercji nawigacji i konfiguracji CI (8 innych nie wykonano z powodu ograniczonego zestawu pobranych plików); składnia browser test OK. Dodatkowo 14/14 sprawdzonych asercji diagnostyki, planera, upload anime i routingu mail. To lokalna emulacja asercji, nie wynik GitLab.
+BIEŻĄCE: zweryfikować nowy pipeline Web 17e7616, pozyskać szczegółowe logi pozostających niepowodzeń, jeśli nadal wystąpią. Media i Node bramka CI zaliczona dla wskazanych commitów. BOOK-P02 wstrzymany do zaliczenia Web; bez zmian skanowania i wdrożeń. Nie stwierdzono, że wszystkie 16 błędów Web zostały naprawione.
