@@ -4,7 +4,7 @@ Status: wymagania zaakceptowane w rozmowie; nie oznacza implementacji. Zakres: j
 
 ## Bieżące zadanie — 13.12.2026
 
-**Alice Media — Książki (BOOK)** — prototyp i decyzje K1–K14 zatwierdzone przez użytkownika. Następny krok: **BOOK-P01** (audyt kontraktów, migracje i rejestracja nowego typu biblioteki), następnie BOOK-P02 i BOOK-P03. [Zatwierdzona specyfikacja i szczegółowy plan](BOOKS_SPEC.md). Pozostałe historyczne zadania zachowują swoje statusy.
+**Alice Media — Książki (BOOK)** — prototyp i decyzje K1–K14 zatwierdzone przez użytkownika. BOOK-P01 zaimplementowany w kodzie; weryfikacja GitLab oczekuje, następnie **BOOK-P02** i BOOK-P03. [Zatwierdzona specyfikacja i szczegółowy plan](BOOKS_SPEC.md). Pozostałe historyczne zadania zachowują swoje statusy.
 
 ## Priorytety i zależności
 - **P1 (najbliższe prace):** spójne indeksowanie SHA-256, źródła offline, skan co 24 h, pełna paginacja muzyki, kolejka i losowanie całej biblioteki.
