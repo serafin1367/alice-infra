@@ -1,6 +1,6 @@
 # BOOK-P02f — procedura akceptacji skanera książek
 
-13.12.2026. **Przygotowanie, nie wykonana akceptacja DEV.** Flagi nadal false. Nie uruchamiać na bibliotece użytkownika ani produkcji. Zgodnie z decyzją §13 BOOKS_SPEC dalsza implementacja P03 nie czeka na naprawę historycznego CI. Test środowiskowy wymaga osobnej zgody i zaliczenia wymaganej bramki jednostkowej.
+13.12.2026. **Przygotowanie, nie wykonana akceptacja DEV.** Historycznie flagi były false; od 14.12.2026 domyślne wartości to true. Przed scenariuszem A01 ustaw jawnie false po obu stronach. Nie uruchamiać na bibliotece użytkownika ani produkcji. Zgodnie z decyzją §13 BOOKS_SPEC dalsza implementacja P03 nie czeka na naprawę historycznego CI. Test środowiskowy wymaga osobnej zgody i zaliczenia wymaganej bramki jednostkowej.
 
 ## 1. Dowody i ograniczenia
 
@@ -26,7 +26,7 @@
    ```
 
    Skrypt odmawia pracy w istniejącym katalogu, nie pobiera plików, nie łączy się z Alice i nie wykonuje skanowania. 10 plików na dysku, z czego 8 do indeksowania; ignore.exe to nie wykonywalny tekst, .hidden poza zakresem. Manifest zawiera rozmiar, hash i rolę oczekiwanych wpisów.
-3. Dodać wyłącznie dokładny testowy root do media.roots i zarejestrować bibliotekę BOOK w Źródłach. Obie flagi false; sprawdzić DISABLED, brak jobu po próbie POST. Potem — dopiero po zgodzie na test — włączyć na DEV ALICE_MEDIA_BOOK_SCAN_ENABLED=true po stronie Media oraz alice.media.book-scan-enabled: true w konfiguracji tego Node. Restart tylko komponentów DEV. Sprawdzić gotowość, nie uruchamiać skanowania innych bibliotek.
+3. Dodać wyłącznie dokładny testowy root do media.roots i zarejestrować bibliotekę BOOK w Źródłach. Ustawić obie flagi jawnie na false; sprawdzić DISABLED, brak jobu po próbie POST. Potem — dopiero po zgodzie na test — włączyć na DEV ALICE_MEDIA_BOOK_SCAN_ENABLED=true po stronie Media oraz alice.media.book-scan-enabled: true w konfiguracji tego Node. Restart tylko komponentów DEV. Sprawdzić gotowość, nie uruchamiać skanowania innych bibliotek.
 
 ## 3. Scenariusze akceptacyjne (wszystkie NIE WYKONANO)
 
@@ -71,4 +71,4 @@ Anulować wyłącznie aktywne joby testowej biblioteki z istniejącej historii; 
 
 ## 6. Status i kolejność
 
-P02f — audyt źródłowy i przygotowanie akceptacji zakończone. Akceptacja runtime nadal oczekuje. P03 może rozpocząć się w kodzie bez włączania BOOK scan; dane demonstracyjne nie mogą zostać zaimportowane do właściwego katalogu. P12: pełne CI i osobno autoryzowane testy DEV, dopiero potem decyzja o aktywacji.
+P02f — audyt źródłowy i przygotowanie akceptacji zakończone. Akceptacja runtime nadal oczekuje. P03 może rozpocząć się w kodzie bez włączania BOOK scan; dane demonstracyjne nie mogą zostać zaimportowane do właściwego katalogu. P12: pełne CI i testy DEV pozostają wymagane. Decyzją użytkownika z 14.12.2026 usunięto obowiązkowy opt-in (domyślnie true), bez deklarowania zaliczenia akceptacji.
