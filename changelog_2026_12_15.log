@@ -1,0 +1,3 @@
+2026-12-15 | ALICE MEDIA / MUSIC-FOLDERS
+============================================================
+Uzgodniono i zaakceptowano makietę: drzewo katalogów, odtwarzanie, dopisanie do kolejki i utworzenie zwykłej playlisty z edytowalną nazwą. Media d765069ed5cd3a99f4b7712b117b18fbeb7cb04a, Web 8157469637346a0787a3a733962bd66c68f0876c — zapisano na main. Brak migracji i wymogu ponownego skanu. Weryfikacja dwóch funkcji pomocniczych JS pozytywna; pełne testy JUnit/Node, CI oraz runtime niepotwierdzone. Nie wdrażano środowisk. Specyfikacja, API i akceptacja: docs/product/media/MUSIC_FOLDERS.md.

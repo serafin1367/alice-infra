@@ -149,3 +149,8 @@ Makiety i propozycje nawigacji z poprzedniej wersji są historyczne, nie opisuj�
 
 ### Bieżące zadanie BOOK (13.12.2026)
 P02a–e i zabezpieczenia zapisane; P02f przygotowanie zakończone, P03a model/API zapisane; P03b katalog Web zapisany; P04a API zapisane; P04b Kreator zapisany; P04c.1 backend zapisany; P04c.2 Web zapisany; następny P04c.3 (aktywacja domyślnie wyłączona). Decyzja użytkownika z 13.12.2026: nie wstrzymywać kolejnych prac implementacyjnych z powodu błędów CI; rejestrować je i naprawić na końcu prac nad Książkami. Nie wyłączać testów, nie oznaczać niezweryfikowanego kodu jako zaliczonego, nie wdrażać na produkcję bez końcowej weryfikacji. Zabezpieczenia runtime BOOK pozostają do ukończenia P02. Zobacz [BOOKS_SPEC](BOOKS_SPEC.md) i [audyt P02](BOOKS_P02_READINESS.md).
+
+
+## Muzyka — katalogi (15.12.2026)
+
+Uzgodniony i zapisany na main widok katalogów muzycznych oraz tworzenia playlist z folderów. Akceptacja DEV i CI niepotwierdzone. [Specyfikacja, commity i kryteria akceptacji](MUSIC_FOLDERS.md).
