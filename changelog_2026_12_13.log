@@ -157,3 +157,9 @@ Potwierdzono obecność migracji merged_into, merged_at, indeksu i tabeli book_p
 2026-12-14 | BOOK-P02 | usunięcie obowiązkowego opt-in na polecenie użytkownika
 ============================================================
 Media 7ae1c9ec73264a600ad3f7e53220a13ddbd96c91 oraz Node 89897d9fee417d9723cd0c9debe0187e07e52c7c: domyślne book-scan-enabled=true, zachowane jawne false, weryfikacja zgodnego Node/protokołu 1, readiness, autoryzacji ścieżki i próby, izolacja parserów i ochrona indeksu. Zaktualizowano testy domyślnej gotowości oraz jawnego wyłączenia. Infra: domyślne true w Compose develop/production i obu .env.example. Istniejące lokalne .env i config/node.yml z jawnym false nadal mają pierwszeństwo i wymagają zmiany lub usunięcia wpisu. Zmiana domyślna obejmuje także scheduler/recovery. Nie zmieniano rzeczywistych konfiguracji, nie wdrażano ani nie uruchamiano skanów. Nie uruchomiono pełnego CI/Maven i testów integracyjnych; akceptacja P02/P12 pozostaje do wykonania. Zalecany pierwszy test na izolowanym DEV.
+
+2026-12-15 — BOOK online metadata (first integration stage)
+- Media Service 5b74e3f: read-only Google Books, Open Library and BN MARCXML lookup; bounded results, source-specific errors, ISBN validation and rate limiting.
+- Alice Web e411ea8: explicit online search in book editor, source and edition/work distinction, field selection and confirmation; external cover links only.
+- Configure ALICE_BOOKS_GOOGLE_API_KEY in environment .env (optional; other providers do not require it). ALICE_BOOKS_CONTACT is optional. No document text, local paths or hashes sent to providers.
+- Pending: live provider/API integration and Maven/browser tests, durable provenance, queued bulk recognition, local cover storage and AI/OCR/reparse pipeline.
