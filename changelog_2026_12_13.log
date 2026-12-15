@@ -163,3 +163,10 @@ Media 7ae1c9ec73264a600ad3f7e53220a13ddbd96c91 oraz Node 89897d9fee417d9723cd0c9
 - Alice Web e411ea8: explicit online search in book editor, source and edition/work distinction, field selection and confirmation; external cover links only.
 - Configure ALICE_BOOKS_GOOGLE_API_KEY in environment .env (optional; other providers do not require it). ALICE_BOOKS_CONTACT is optional. No document text, local paths or hashes sent to providers.
 - Pending: live provider/API integration and Maven/browser tests, durable provenance, queued bulk recognition, local cover storage and AI/OCR/reparse pipeline.
+
+2026-12-15 — BOOK parser and online search follow-up
+- alice-node af41f1f: separate JSON worker stdout from diagnostics, independent INFO/XMP, bounded first-five-page text hints, diagnostic codes and single-file BOOK_READ_METADATA RPC with actual SHA-256 verification before and after read.
+- alice-microservices-media f60b9b5: allowlisted PDF_TEXT/diagnostics, parser-status filters in flat and grouped views, candidate reparse endpoint with index version checks and preservation of previous usable metadata on failed refresh.
+- alice-web e04355c: parser status and diagnostic display, candidate re-read button, online lookup with editable title/author/ISBN and explicit selection of fields.
+- Update infra, media-service, Alice Web and Alice Node. For online search only Node update is not required. No full rescan is required for a single-file metadata refresh. Reader is limited to PDF/EPUB up to 64 MiB.
+- Verified JS syntax of five modules and 16 helper/version assertions; Maven, packaged Node against Atlas Anatomii.pdf, RabbitMQ and real provider requests still require integration validation. No OCR, Alice AI, queued batch recognition, durable per-field provenance or local external cover storage in this stage.
