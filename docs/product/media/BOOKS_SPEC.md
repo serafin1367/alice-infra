@@ -305,3 +305,49 @@ Następny krok: BOOK-P04c.3 — pełne scalenie dwóch publikacji po jawnym potw
 
 ## Decyzja 14.12.2026 — domyślnie włączony skaner BOOK
 Na polecenie użytkownika obowiązkowy opt-in usunięto: domyślna wartość true w Media, Node i Compose. Jawne false pozostaje skutecznym wyłącznikiem; wszystkie kontrole protokołu, gotowości, autoryzacji, ścieżek i bezpieczeństwa pozostają. Zmiana dotyczy także skanów automatycznych. Wcześniejsze wpisy o domyślnym false opisują stan historyczny. Pełna akceptacja runtime i CI nie zostały potwierdzone; nie wykonano wdrożenia.
+
+
+## 8. Decyzje implementacyjne z 16.12.2026 — import i metadane (nowsze niż K7/P04/P05)
+
+**Status:** wymagania uzgodnione w rozmowie; implementacja w komponentach Media/Web/Node i testy **niepotwierdzone**. Ten rozdział zastępuje wcześniejsze wymaganie obowiązkowego ręcznego zatwierdzania wszystkich sugestii w K7, BOOK-P04 i BOOK-P05. Nie zmienia historii ukończonych etapów ani wyników audytu.
+
+### 8.1. Metadane: pochodzenie i blokada per pole
+- Dwie warstwy wartości dla każdego edytowalnego pola: `automatic` (aktualizowalna przez dostawców/skan) i `user_confirmed` (ręcznie wpisana **lub** zatwierdzona przez użytkownika). Odczyt efektywny: `user_confirmed ?? automatic`, z osobnym znacznikiem potwierdzenia; nie utożsamiać `null` z brakiem potwierdzenia.
+- Automatyczny import nie nadpisuje ręcznie potwierdzonych pól, również przy ponownym wyszukiwaniu.
+- Akcja **„Wycofaj potwierdzenie”** działa na pojedynczym polu: usuwa potwierdzenie, ponownie ujawniając aktualną propozycję automatyczną. Nie wymaga pełnego dziennika wersji.
+- Zapis pochodzenia automatycznej wartości (dostawca, identyfikator rekordu, data pobrania). Zachować oryginalne pliki bez modyfikacji.
+- Edycja autora/tytułu nie wywołuje zapytania zewnętrznego. Akcja **„Wyszukaj ponownie”** dotyczy wybranej publikacji i jest jawna.
+
+### 8.2. Wybór dopasowania i grupowanie
+- Domyślnie automatyczne akceptowanie rozpoznanych publikacji; przy wielu wynikach dostawcy wybierany pierwszy wynik w jego kolejności. Wybór ten jest **propozycją automatyczną**, którą użytkownik może skorygować i zabezpieczyć.
+- Jeden rekord publikacji może wiązać wiele plików/formatów (np. PDF, EPUB). **Nie łączyć różnych wydań ani tomów na podstawie samego tytułu lub kolejności wyniku Google**; wymagana weryfikacja zgodności identyfikatorów/edycji lub ręczne powiązanie. Rozpoznanie metadanych i scalenie plików to osobne operacje.
+- Serie i numery tomów są opcjonalne i przypisywane ręcznie; bez automatycznego tworzenia serii.
+
+### 8.3. Import uruchamiany przez użytkownika
+- Skanowanie może wykrywać pliki, ale nie uruchamia zapytań do Google Books. **Tylko kliknięcie „Importuj”** rozpoczyna pobieranie metadanych.
+- Następny import obejmuje nowe i nierozpoznane/niedokończone pozycje; już ukończonych nie odpytywać ponownie. Odświeżenie jednej publikacji tylko przez „Wyszukaj ponownie”.
+- Przerwanie/restart: nie wznawiać automatycznie; po ponownym kliknięciu „Importuj” kontynuować zadania niedokończone, bez ponownego przetwarzania ukończonych.
+- Trwały stan zadania i statusy co najmniej `pending`, `processing`, `completed`, `retryable_error`, `permanent_error`; odzyskiwać osierocone `processing` po restarcie przy ręcznym wznowieniu.
+- UI: liczba wszystkich, ukończonych, rozpoznanych, pozostałych i błędnych, oraz status bieżącego przebiegu.
+
+### 8.4. Google Books: ochrona przed limitami
+- Wspólna kolejka i **konfigurowalny** rate limit, ograniczenie współbieżności, timeout, cache zapytań/wyników, ponowienia z wykładniczym opóźnieniem i jitterem dla błędów przejściowych (w tym HTTP 429/5xx). Respektować `Retry-After`, jeśli występuje.
+- Nie wpisywać sztywnego limitu liczbowego bez weryfikacji aktualnych zasad API; nie trzymać kluczy w repo ani frontendzie.
+- Niedostępność dostawcy nie usuwa książki i nie nadpisuje danych zatwierdzonych. Ponowienia nie mogą powodować duplikowania publikacji ani żądań dla zakończonych zadań.
+
+### 8.5. Kategorie i wyszukiwanie
+- Kategorie tworzone dynamicznie z Google Books; przechowywać oryginalną nazwę i opcjonalną polską nazwę ręcznie wprowadzoną przez użytkownika. **Bez automatycznego tłumaczenia**.
+- Nieznana kategoria nie wstrzymuje importu. Wyświetlać polską nazwę, a przy jej braku oryginalną. Zapamiętać mapowanie dla kolejnych importów, unikając duplikatów.
+- Wyszukiwanie biblioteki na teraz po **tytule i autorze**. Indeksowanie pełnej treści PDF/EPUB jako ewentualna osobna przyszła funkcja.
+- Domyślne sortowanie listy książek po tytule.
+
+### 8.6. Kryteria testowe przed uznaniem za wdrożone
+1. Aktualizacja automatycznego pola nie zmienia ręcznie zatwierdzonego; wycofanie potwierdzenia ujawnia aktualną wartość automatyczną.
+2. Ręczna edycja nie odpytuje Google; „Wyszukaj ponownie” odpytuje tylko wskazaną książkę.
+3. Wielokrotny import i wznowienie po restarcie nie duplikują publikacji ani ukończonych zapytań.
+4. Odpowiedzi 429/5xx, timeout i brak sieci nie zatrzymują całej biblioteki i respektują limity.
+5. Nowa angielska kategoria nie blokuje importu; ręczna polska etykieta jest używana ponownie.
+6. PDF i EPUB zgodnej publikacji mogą współdzielić rekord, lecz różne tomy/wydania nie są scalane przypadkowo.
+7. Sortowanie po tytule, wyszukiwanie po autorze/tytule, ręczne serie i szczegółowy postęp działają na danych rzeczywistych.
+
+**Kolejność prac:** najpierw audyt bieżących implementacji Media/Web/Node i migracji (bez powtarzania audytu infrastruktury), potem model per-pole i stan importu, adapter limitowany/cache, API akcji, UI, testy. Nie deklarować wdrożenia ani przejścia CI bez dowodów.
