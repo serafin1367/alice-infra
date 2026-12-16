@@ -318,6 +318,9 @@ Na polecenie użytkownika obowiązkowy opt-in usunięto: domyślna wartość tru
 - Pochodzenie i data pobrania są opcjonalnymi metadanymi technicznymi, nie drugim zestawem wartości. Oryginalne pliki pozostają nietknięte.
 - Ręczna edycja autora/tytułu nie wywołuje zapytania zewnętrznego. **„Wyszukaj ponownie”** działa jawnie dla wskazanej publikacji.
 - Model wymaga uwzględnienia pól relacyjnych (autorzy, kategorie) i bezpiecznej migracji już zatwierdzonych publikacji; do czasu ustalenia mapowania istniejących stanów nie zmieniać ich masowo.
+- UI szczegółów książki udostępnia **zatwierdzanie pojedynczych pól** oraz akcję **„Zatwierdź wszystkie dane”** dla bieżącej publikacji. Akcja zbiorcza ustawia flagi `confirmed_by_user=true` dla **wszystkich aktualnie wypełnionych, zatwierdzalnych pól** tej książki, w tym autorów i przypisanych kategorii; nie tworzy brakujących wartości ani nie zatwierdza danych innych książek.
+- Po zbiorczym zatwierdzeniu każde pole można niezależnie odblokować przez „Wycofaj potwierdzenie”. Wartości pozostają bez zmian. Przycisk zbiorczy powinien być nieaktywny, gdy nie ma żadnych niezatwierdzonych, wypełnionych pól.
+- Operacja zbiorcza musi być atomowa i kontrolować wersję publikacji (optimistic locking), aby nie zatwierdzić niepostrzeżenie metadanych zmienionych w międzyczasie; po konflikcie UI odświeża dane. Zakres obejmuje tylko metadane bibliograficzne, nie pliki, postęp czytania ani ustawienia użytkownika.
 
 ### 8.2. Wybór dopasowania i grupowanie
 - Domyślnie automatyczne akceptowanie rozpoznanych publikacji; przy wielu wynikach dostawcy wybierany pierwszy wynik w jego kolejności. Wybór ten jest **propozycją automatyczną**, którą użytkownik może skorygować i zabezpieczyć.
@@ -343,7 +346,7 @@ Na polecenie użytkownika obowiązkowy opt-in usunięto: domyślna wartość tru
 - Domyślne sortowanie listy książek po tytule.
 
 ### 8.6. Kryteria testowe przed uznaniem za wdrożone
-1. Aktualizacja automatycznego pola nie zmienia ręcznie zatwierdzonego; wycofanie potwierdzenia pozostawia bieżącą wartość bez zmian, lecz pozwala ją nadpisać przy następnym jawnym pobraniu.
+1. Aktualizacja automatycznego pola nie zmienia ręcznie zatwierdzonego; wycofanie potwierdzenia pozostawia bieżącą wartość bez zmian, lecz pozwala ją nadpisać przy następnym jawnym pobraniu. Zatwierdzanie pojedynczego pola i atomowe „Zatwierdź wszystkie dane” dotyczą tylko bieżącej książki, nie obejmują pól pustych i respektują wersję rekordu.
 2. Ręczna edycja nie odpytuje Google; „Wyszukaj ponownie” odpytuje tylko wskazaną książkę.
 3. Wielokrotny import i wznowienie po restarcie nie duplikują publikacji ani ukończonych zapytań.
 4. Odpowiedzi 429/5xx, timeout i brak sieci nie zatrzymują całej biblioteki i respektują limity.
