@@ -309,14 +309,15 @@ Na polecenie użytkownika obowiązkowy opt-in usunięto: domyślna wartość tru
 
 ## 8. Decyzje implementacyjne z 16.12.2026 — import i metadane (nowsze niż K7/P04/P05)
 
-**Status:** wymagania uzgodnione w rozmowie; implementacja w komponentach Media/Web/Node i testy **niepotwierdzone**. Ten rozdział zastępuje wcześniejsze wymaganie obowiązkowego ręcznego zatwierdzania wszystkich sugestii w K7, BOOK-P04 i BOOK-P05. Nie zmienia historii ukończonych etapów ani wyników audytu.
+**Status:** wymagania uzgodnione w rozmowie (model metadanych skorygowany 16.12.2026); implementacja w komponentach Media/Web/Node i testy **niepotwierdzone**. Ten rozdział zastępuje wcześniejsze wymaganie obowiązkowego ręcznego zatwierdzania wszystkich sugestii w K7, BOOK-P04 i BOOK-P05. Nie zmienia historii ukończonych etapów ani wyników audytu.
 
-### 8.1. Metadane: pochodzenie i blokada per pole
-- Dwie warstwy wartości dla każdego edytowalnego pola: `automatic` (aktualizowalna przez dostawców/skan) i `user_confirmed` (ręcznie wpisana **lub** zatwierdzona przez użytkownika). Odczyt efektywny: `user_confirmed ?? automatic`, z osobnym znacznikiem potwierdzenia; nie utożsamiać `null` z brakiem potwierdzenia.
-- Automatyczny import nie nadpisuje ręcznie potwierdzonych pól, również przy ponownym wyszukiwaniu.
-- Akcja **„Wycofaj potwierdzenie”** działa na pojedynczym polu: usuwa potwierdzenie, ponownie ujawniając aktualną propozycję automatyczną. Nie wymaga pełnego dziennika wersji.
-- Zapis pochodzenia automatycznej wartości (dostawca, identyfikator rekordu, data pobrania). Zachować oryginalne pliki bez modyfikacji.
-- Edycja autora/tytułu nie wywołuje zapytania zewnętrznego. Akcja **„Wyszukaj ponownie”** dotyczy wybranej publikacji i jest jawna.
+### 8.1. Metadane: jedna wartość i flaga potwierdzenia per pole
+- **Jedna bieżąca wartość każdego pola**, bez osobnych kopii `automatic` i `user_confirmed`. Dla każdego edytowalnego pola przechowywać znacznik `confirmed_by_user` (domyślnie `false`).
+- Automat może aktualizować pole wyłącznie przy `confirmed_by_user=false`. Ręczna edycja lub zatwierdzenie ustawia `confirmed_by_user=true` dla danego pola; nie blokuje pozostałych pól.
+- Akcja **„Wycofaj potwierdzenie”** na pojedynczym polu ustawia `confirmed_by_user=false`, **nie zmienia jego aktualnej wartości** i nie odtwarza poprzedniej propozycji. Dopiero kolejne jawne wyszukanie/import może ją zaktualizować.
+- Pochodzenie i data pobrania są opcjonalnymi metadanymi technicznymi, nie drugim zestawem wartości. Oryginalne pliki pozostają nietknięte.
+- Ręczna edycja autora/tytułu nie wywołuje zapytania zewnętrznego. **„Wyszukaj ponownie”** działa jawnie dla wskazanej publikacji.
+- Model wymaga uwzględnienia pól relacyjnych (autorzy, kategorie) i bezpiecznej migracji już zatwierdzonych publikacji; do czasu ustalenia mapowania istniejących stanów nie zmieniać ich masowo.
 
 ### 8.2. Wybór dopasowania i grupowanie
 - Domyślnie automatyczne akceptowanie rozpoznanych publikacji; przy wielu wynikach dostawcy wybierany pierwszy wynik w jego kolejności. Wybór ten jest **propozycją automatyczną**, którą użytkownik może skorygować i zabezpieczyć.
@@ -342,7 +343,7 @@ Na polecenie użytkownika obowiązkowy opt-in usunięto: domyślna wartość tru
 - Domyślne sortowanie listy książek po tytule.
 
 ### 8.6. Kryteria testowe przed uznaniem za wdrożone
-1. Aktualizacja automatycznego pola nie zmienia ręcznie zatwierdzonego; wycofanie potwierdzenia ujawnia aktualną wartość automatyczną.
+1. Aktualizacja automatycznego pola nie zmienia ręcznie zatwierdzonego; wycofanie potwierdzenia pozostawia bieżącą wartość bez zmian, lecz pozwala ją nadpisać przy następnym jawnym pobraniu.
 2. Ręczna edycja nie odpytuje Google; „Wyszukaj ponownie” odpytuje tylko wskazaną książkę.
 3. Wielokrotny import i wznowienie po restarcie nie duplikują publikacji ani ukończonych zapytań.
 4. Odpowiedzi 429/5xx, timeout i brak sieci nie zatrzymują całej biblioteki i respektują limity.
