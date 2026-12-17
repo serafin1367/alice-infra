@@ -2,7 +2,8 @@
 param(
     [switch]$AssumeCurrentDeployed,
     [switch]$PlanOnly,
-    [switch]$ForceRebuild
+    [switch]$ForceRebuild,
+    [switch]$Library
 )
 
 # Standalone incremental DEV deployment (Windows PowerShell 5.1+).
@@ -13,6 +14,7 @@ $infra = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $envFile = Join-Path $PSScriptRoot '.env'
 $projectFile = Join-Path $infra 'config/github-gitlab-projects.json'
 $composeArgs = @('compose','--project-directory',$PSScriptRoot,'--env-file',$envFile,'-f',(Join-Path $PSScriptRoot 'docker-compose.yml'))
+if ($Library) { $composeArgs += @('-f',(Join-Path $PSScriptRoot 'docker-compose.library.yml')) }
 
 function Invoke-Native {
     param([string]$Program,[string[]]$Arguments)
@@ -44,6 +46,9 @@ function Get-Projects {
     $owner = [string]$config.github_owner
     $branch = [string]$config.branch
     $projects = @($config.projects)
+    if ($Library -and -not ($projects | Where-Object { $_.github -eq 'alice-microservices-library' })) {
+        $projects += [pscustomobject]@{github='alice-microservices-library';gitlab='alice/microservices/library'}
+    }
     if (-not ($projects | Where-Object { $_.github -eq 'iot-workshop' })) {
         $projects += [pscustomobject]@{github='iot-workshop';gitlab='alice/microservices/iot-workshop'}
     }

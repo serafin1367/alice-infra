@@ -1,0 +1,64 @@
+# Opt-in Alice Library: combine with docker-compose.yml only on develop.
+# Independent database, RabbitMQ vhost and volumes; no Media dependency.
+services:
+  alice-web:
+    environment:
+      LIBRARY_ENABLED: "true"
+      LIBRARY_UPSTREAM: http://library-service:8095
+  library-db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: alice_library
+      POSTGRES_USER: ${LIBRARY_DB_USER:-library}
+      POSTGRES_PASSWORD: ${LIBRARY_DB_PASSWORD:?Set a separate LIBRARY_DB_PASSWORD in develop .env}
+    volumes:
+      - library_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  library-rabbitmq:
+    image: rabbitmq:3.13-management
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${LIBRARY_RABBITMQ_USER:-library}
+      RABBITMQ_DEFAULT_PASS: ${LIBRARY_RABBITMQ_PASSWORD:?Set a separate LIBRARY_RABBITMQ_PASSWORD in develop .env}
+      RABBITMQ_DEFAULT_VHOST: alice-library
+    ports:
+      - "${ALICE_LIBRARY_BIND_IP:-127.0.0.1}:${ALICE_LIBRARY_AMQP_PORT:-55673}:5672"
+    volumes:
+      - library_rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  library-service:
+    build:
+      context: ../../../microservices/library
+    restart: unless-stopped
+    environment:
+      LIBRARY_DB_URL: jdbc:postgresql://library-db:5432/alice_library
+      LIBRARY_DB_USER: ${LIBRARY_DB_USER:-library}
+      LIBRARY_DB_PASSWORD: ${LIBRARY_DB_PASSWORD:?Set LIBRARY_DB_PASSWORD}
+      LIBRARY_RABBITMQ_HOST: library-rabbitmq
+      LIBRARY_RABBITMQ_VHOST: alice-library
+      LIBRARY_RABBITMQ_USER: ${LIBRARY_RABBITMQ_USER:-library}
+      LIBRARY_RABBITMQ_PASSWORD: ${LIBRARY_RABBITMQ_PASSWORD:?Set LIBRARY_RABBITMQ_PASSWORD}
+      LIBRARY_OUTBOX_ENABLED: ${LIBRARY_OUTBOX_ENABLED:-false}
+      LIBRARY_SCAN_EVENTS_ENABLED: ${LIBRARY_SCAN_EVENTS_ENABLED:-false}
+      LIBRARY_SCAN_RECOVERY_ENABLED: ${LIBRARY_SCAN_RECOVERY_ENABLED:-false}
+      LIBRARY_GOOGLE_BOOKS_ENABLED: ${LIBRARY_GOOGLE_BOOKS_ENABLED:-false}
+      LIBRARY_GOOGLE_BOOKS_API_KEY: ${LIBRARY_GOOGLE_BOOKS_API_KEY:-}
+    ports:
+      - "${ALICE_LIBRARY_BIND_IP:-127.0.0.1}:${ALICE_LIBRARY_HTTP_PORT:-19095}:8095"
+    depends_on:
+      library-db:
+        condition: service_healthy
+      library-rabbitmq:
+        condition: service_healthy
+volumes:
+  library_db:
+  library_rabbitmq:

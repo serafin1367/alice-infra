@@ -142,3 +142,16 @@ Z katalogu `environments/develop`, przy działającym Docker i przygotowanym `.e
 ```
 
 `-PlanOnly` aktualizuje repozytoria i pokazuje plan, ale nie buduje ani nie odtwarza kontenerów; nie jest trybem bez zmian w Git. Skrypt pobiera kod z GitHub, chroni lokalne zmiany i odtwarza tylko usługi wymagające aktualizacji według zapisanego stanu źródeł/konfiguracji/obrazów. Przy pierwszym uruchomieniu bez stanu może przebudować wszystkie budowalne usługi. `-AssumeCurrentDeployed` to świadome przyjęcie aktualnych checkoutów i działających kontenerów jako stanu bazowego; nie łączyć z `-PlanOnly` przy pierwszym uruchomieniu. `-ForceRebuild` wymusza przebudowę budowalnych usług. Istniejące skrypty pull/rebuild pozostają dostępne. Nie wymuszać ponownej inicjalizacji baz przez usuwanie wolumenów.
+
+## Alice Library (opt-in, bez wyłączania Media)
+
+Library ma osobny PostgreSQL, użytkownika, RabbitMQ/vhost i nazwane wolumeny. Standardowy plik Compose i produkcja pozostają niezmienione. Włącz wyłącznie na develop, po zakończeniu pełnej kompilacji i testów mikroserwisu.
+
+1. W lokalnym `.env` ustaw niezależne, niepuste `LIBRARY_DB_PASSWORD` i `LIBRARY_RABBITMQ_PASSWORD`. Google Books jest opcjonalny; klucz podaj wyłącznie w lokalnym `.env` (nie w Git).
+2. Z katalogu develop: `.\update-all.ps1 -Library -PlanOnly` pobiera repozytoria, w tym Library do `microservices/library`, i wyświetla plan (nie przebudowuje kontenerów).
+3. Po sprawdzeniu planu: `.\update-all.ps1 -Library` uruchamia przyrostową aktualizację z dodatkowym plikiem Compose. Alternatywnie po pobraniu kodu: `docker compose -f docker-compose.yml -f docker-compose.library.yml up -d --build library-service alice-web`.
+4. Sprawdź `http://127.0.0.1:19095/actuator/health/readiness` i otwórz w Alice Web `/library/`. Menu jest widoczne tylko z włączonym override. Używaj flagi `-Library` przy następnych aktualizacjach develop, inaczej standardowy Compose nie zachowa włączonego menu.
+5. Python Node należy uruchomić osobno według instrukcji Node. Do zdalnego Node można świadomie wystawić porty Library HTTP/AMQP na konkretnym zaufanym adresie LAN przez `ALICE_LIBRARY_BIND_IP`; domyślnie oba są wyłącznie na loopback. Weryfikuj firewall i nie wystawiaj interfejsów do Internetu. Przed włączeniem producer/listener wykonaj testy end-to-end.
+6. Zatrzymanie Library: `docker compose -f docker-compose.yml -f docker-compose.library.yml stop library-service library-db library-rabbitmq`; potem standardowy Compose `docker compose -f docker-compose.yml up -d alice-web`. Nie używaj `down -v` ani nie zatrzymuj Media. Dane Library zostają.
+
+Nie dodano niestwierdzonego projektu GitLab do globalnego rejestru synchronizacji. Skrypt develop zna adres GitHub przy `-Library`; lustrzane repozytorium GitLab można skonfigurować po potwierdzeniu jego istnienia.
