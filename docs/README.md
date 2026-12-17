@@ -8,6 +8,7 @@ To nadrzędne źródło wymagań, decyzji i architektury całego projektu. Dokum
 - [Decyzje projektowe z 30.10.2026](PRODUCT_DECISIONS_2026-10-30.md)
 - [Alice Assistant](product/assistant/VISION.md)
 - [Alice Life — planer](product/life/PLANNER_V1_SPEC.md)
+- [Alice Media 2.0 — wspólny katalog, migracja Node i Alice Web](product/media/MEDIA_V2.md)
 - [Alice Media — wymagania i backlog](product/media/BACKLOG.md)
 - [Alice Media — rozwój P1–P12](product/media/DEVELOPMENT.md)
 - [Bieżące zadanie: Alice Media — Książki, zatwierdzone wymagania i plan](product/media/BOOKS_SPEC.md)
