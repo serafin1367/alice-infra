@@ -157,7 +157,11 @@ function Save-State {
     $tmp = "$statePath.tmp"
     $json = [pscustomobject]@{schema=1;services=$state} | ConvertTo-Json -Depth 20
     [IO.File]::WriteAllText($tmp,$json,(New-Object Text.UTF8Encoding($false)))
-    if (Test-Path -LiteralPath $statePath) { [IO.File]::Replace($tmp,$statePath,$null) }
+    if (Test-Path -LiteralPath $statePath) {
+        # PowerShell can coerce $null to an empty string for a .NET string parameter.
+        # NullString passes a true null backup path in both Windows PowerShell and PowerShell 7.
+        [IO.File]::Replace($tmp,$statePath,[System.Management.Automation.Language.NullString]::Value)
+    }
     else { [IO.File]::Move($tmp,$statePath) }
 }
 function Set-Deployed($Plan,[string]$Image) {
