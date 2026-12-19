@@ -39,7 +39,6 @@ $buildServices = @(
     "knowledge-service",
     "health-service",
     "budget-service",
-    "media-service",
     "iot-workshop",
     "diagnostics-service"
 )
