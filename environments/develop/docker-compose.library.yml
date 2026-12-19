@@ -40,6 +40,7 @@ services:
       context: ../../../microservices/library
     restart: unless-stopped
     environment:
+      LIBRARY_NODE_MANAGER_URL: http://node-manager-service:8097
       LIBRARY_DB_URL: jdbc:postgresql://library-db:5432/alice_library
       LIBRARY_DB_USER: ${LIBRARY_DB_USER:-library}
       LIBRARY_DB_PASSWORD: ${LIBRARY_DB_PASSWORD:?Set LIBRARY_DB_PASSWORD}
