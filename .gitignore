@@ -7,3 +7,21 @@ reports/*.json
 
 # Local redacted diagnostic reports (may contain sensitive operational data)
 /environments/*/diagnostics-report/
+
+# Host-local environment values and backups; keep shareable example files.
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!.env.*.example
+!*.env.example
+!*.env.*.example
+
+# Host-local configuration overrides and their backups.
+*.local.yml
+*.local.yml.*
+*.local.yaml
+*.local.yaml.*
+*.local.json
+*.local.json.*

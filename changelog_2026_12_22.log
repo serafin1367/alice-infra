@@ -1,0 +1,4 @@
+2026-12-22 | Local configuration Git hygiene
+- Root .gitignore excludes .env, named environment files and their backups in every environment/service, plus local YAML/JSON overrides and backups; .env.example and named example variants remain eligible for tracking.
+- Checked main tree: no real .env or .env.backup-* tracked; existing example files preserved. No configuration contents, Compose services, local files or Git history changed.
+- Existing development/production ignore rules preserved. Local update may require temporary .git/info/exclude entries until this commit is fetched.
